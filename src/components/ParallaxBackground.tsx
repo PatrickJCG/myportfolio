@@ -26,7 +26,7 @@ export function ParallaxBackground() {
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none">
       {/* 1. Top Right Soft Gradient Aura (-0.3x) */}
       <div
-        className="absolute top-10 -right-20 w-[500px] h-[500px] bg-gradient-to-br from-purple-500/12 via-indigo-500/10 to-transparent rounded-full blur-3xl transition-transform duration-75 ease-out"
+        className="absolute top-10 -right-20 w-[500px] h-[500px] bg-gradient-to-br from-teal-500/12 via-cyan-500/10 to-transparent rounded-full blur-3xl transition-transform duration-75 ease-out"
         style={{ transform: `translateY(${scrollY * -0.3}px)` }}
       />
 
@@ -46,7 +46,7 @@ export function ParallaxBackground() {
 
       {/* 4. Pencil Icon (Top Left - Moves UP: -0.32x) */}
       <div
-        className="absolute top-48 left-[7%] hidden md:flex p-3 bg-purple-50/50 border border-purple-200/40 rounded-2xl shadow-xs text-purple-600/70 transition-transform duration-75 ease-out"
+        className="absolute top-48 left-[7%] hidden md:flex p-3 bg-teal-50/50 border border-teal-200/40 rounded-2xl shadow-xs text-teal-600/70 transition-transform duration-75 ease-out"
         style={{ transform: `translateY(${scrollY * -0.32}px) rotate(${12 + scrollY * 0.05}deg)` }}
       >
         <Pencil className="w-6 h-6 stroke-[1.75]" />
@@ -86,7 +86,7 @@ export function ParallaxBackground() {
 
       {/* 9. Compass Drafting Icon (Lower Right - Moves DOWN: 0.3x) */}
       <div
-        className="absolute top-[1900px] right-[7%] hidden md:flex p-3 bg-purple-50/50 border border-purple-200/40 rounded-2xl shadow-xs text-purple-600/70 transition-transform duration-75 ease-out"
+        className="absolute top-[1900px] right-[7%] hidden md:flex p-3 bg-teal-50/50 border border-teal-200/40 rounded-2xl shadow-xs text-teal-600/70 transition-transform duration-75 ease-out"
         style={{ transform: `translateY(${scrollY * 0.3}px) rotate(${-20 + scrollY * 0.03}deg)` }}
       >
         <Compass className="w-6 h-6 stroke-[1.75]" />

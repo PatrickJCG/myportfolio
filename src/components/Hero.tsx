@@ -10,7 +10,7 @@ export function Hero() {
     <section className="min-h-[80vh] flex flex-col justify-center px-6 md:px-12 py-20 max-w-6xl mx-auto relative overflow-hidden">
       {/* Parallax Background Glowing Orbs */}
       <div
-        className="absolute -top-12 -right-12 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none transition-transform duration-100 ease-out"
+        className="absolute -top-12 -right-12 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none transition-transform duration-100 ease-out"
         style={{ transform: `translateY(${parallaxBgFast}px)` }}
       />
       <div
@@ -22,8 +22,8 @@ export function Hero() {
 
         {/* Role Badges: Primary Digital & Web Designer, Secondary Junior Developer & IT Staff */}
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 text-zinc-50 rounded-full text-xs md:text-sm font-bold uppercase tracking-wider shadow-md ring-2 ring-purple-500/30">
-            <Palette className="w-4 h-4 text-purple-400" />
+          <span className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 text-zinc-50 rounded-full text-xs md:text-sm font-bold uppercase tracking-wider shadow-md ring-2 ring-teal-500/30">
+            <Palette className="w-4 h-4 text-teal-400" />
             Digital / Web Designer (Primary)
           </span>
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-50 text-blue-800 border border-blue-200/80 rounded-full text-xs font-semibold uppercase tracking-wider">
@@ -39,7 +39,7 @@ export function Hero() {
         {/* Headline */}
         <div className="space-y-4 max-w-4xl">
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-zinc-900 leading-[1.1] tracking-tight">
-            Hi, I'm <span className="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 bg-clip-text text-transparent">{personalInfo.name}</span>
+            Hi, I'm <span className="bg-gradient-to-r from-teal-600 via-emerald-600 to-blue-600 bg-clip-text text-transparent">{personalInfo.name}</span>
           </h1>
 
           <p className="text-lg md:text-xl text-zinc-700 leading-relaxed font-normal">
@@ -62,8 +62,8 @@ export function Hero() {
         {/* Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 max-w-3xl">
           <div className="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-2xs hover:shadow-xs transition-shadow">
-            <div className="flex items-center gap-3 text-purple-600 font-bold text-2xl md:text-3xl font-display">
-              <Award className="w-6 h-6 text-purple-500" />
+            <div className="flex items-center gap-3 text-teal-600 font-bold text-2xl md:text-3xl font-display">
+              <Award className="w-6 h-6 text-teal-500" />
               7+ Years
             </div>
             <p className="text-zinc-500 text-xs md:text-sm font-medium mt-1">Graphic Design & Marketing Experience</p>
@@ -92,7 +92,7 @@ export function Hero() {
             href="#work"
             className="inline-flex items-center gap-2 bg-zinc-900 text-white font-medium px-6 py-3.5 rounded-full hover:bg-zinc-800 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
           >
-            <Palette className="w-4 h-4 text-purple-400" />
+            <Palette className="w-4 h-4 text-teal-400" />
             Explore Digital & Web Work
           </a>
           <a

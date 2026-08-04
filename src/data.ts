@@ -44,8 +44,8 @@ export const personalInfo: PersonalInfo = {
 
 export const codingProjects: CodingProject[] = [
   {
-    id: "ai-design-assistant",
-    title: "AI Design Assistant Web App",
+    id: "3d-ideation",
+    title: "3D Ideation Web App",
     subtitle: "React | Vite | JavaScript",
     techStack: ["React", "Vite", "JavaScript", "Atomic Design", "React Hooks", "API Integration"],
     description: "Built a custom React application that manages different AI agents to help generate product designs.",
@@ -54,7 +54,8 @@ export const codingProjects: CodingProject[] = [
       "Organized the project files using Atomic Design principles so the code is easy to read, scale, and reuse.",
       "Used React hooks to smoothly manage complex data and keep the application running fast."
     ],
-    tag: "Featured AI Web App"
+    tag: "Featured AI Web App",
+    githubUrl: "https://github.com/PatrickJCG/3D-Ideation.git"
   },
   {
     id: "ccdi-website",

@@ -9,12 +9,12 @@ export function Experience() {
     <section id="experience" className="py-20 px-6 md:px-12 max-w-6xl mx-auto border-t border-zinc-200/60 relative overflow-hidden">
       {/* Parallax Background Accent */}
       <div 
-        className="absolute top-1/2 -left-20 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl pointer-events-none transition-transform duration-100 ease-out"
+        className="absolute top-1/2 -left-20 w-80 h-80 bg-teal-500/5 rounded-full blur-3xl pointer-events-none transition-transform duration-100 ease-out"
         style={{ transform: `translateY(${parallaxOffset}px)` }}
       />
 
       <div className="mb-12 relative z-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-teal-50 text-teal-700 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">
           <Palette className="w-4 h-4" />
           Professional Career
         </div>
@@ -56,22 +56,22 @@ export function Experience() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-8">
               
               {/* PRIMARY: Graphic Design & Marketing Highlights (Spans 2 Columns) */}
-              <div className="lg:col-span-2 bg-purple-50/60 rounded-3xl p-7 border border-purple-100 space-y-5">
+              <div className="lg:col-span-2 bg-teal-50/60 rounded-3xl p-7 border border-teal-100 space-y-5">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5 text-purple-900 font-bold font-display text-xl">
-                    <Sparkles className="w-6 h-6 text-purple-600" />
+                  <div className="flex items-center gap-2.5 text-teal-900 font-bold font-display text-xl">
+                    <Sparkles className="w-6 h-6 text-teal-600" />
                     <span>Graphic Design & Creative Highlights (Primary Role)</span>
                   </div>
-                  <span className="hidden sm:inline-block px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-semibold">
+                  <span className="hidden sm:inline-block px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-xs font-semibold">
                     7+ Years
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {exp.designResponsibilities.map((item, i) => (
-                    <div key={i} className="bg-white p-4 rounded-2xl border border-purple-100/80 shadow-2xs hover:shadow-xs transition-shadow">
+                    <div key={i} className="bg-white p-4 rounded-2xl border border-teal-100/80 shadow-2xs hover:shadow-xs transition-shadow">
                       <div className="font-bold text-zinc-900 text-sm flex items-center gap-2 mb-1">
-                        <Palette className="w-3.5 h-3.5 text-purple-600" />
+                        <Palette className="w-3.5 h-3.5 text-teal-600" />
                         {item.title}
                       </div>
                       <div className="text-zinc-600 text-xs leading-relaxed">{item.description}</div>
@@ -101,13 +101,13 @@ export function Experience() {
             {/* Strategic Operations & Project Management */}
             <div className="mt-8 pt-6 border-t border-zinc-100">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-4 flex items-center gap-2">
-                <Layers className="w-4 h-4 text-purple-600" />
+                <Layers className="w-4 h-4 text-teal-600" />
                 Marketing Strategy, Print Production & Campaign Operations
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm text-zinc-600">
                 {exp.generalResponsibilities.map((resp, i) => (
                   <div key={i} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-purple-500 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-teal-500 shrink-0 mt-0.5" />
                     <span>{resp}</span>
                   </div>
                 ))}

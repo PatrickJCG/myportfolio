@@ -7,8 +7,8 @@ export function Header() {
   return (
     <header className="py-4 px-6 md:px-12 flex items-center justify-between sticky top-0 bg-white/85 backdrop-blur-md z-40 border-b border-zinc-200/60 shadow-2xs">
       <a href="#" className="flex items-center gap-2 group">
-        <div className="font-display font-bold text-xl tracking-tight text-zinc-900 group-hover:text-purple-600 transition-colors">
-          Patrick John <span className="text-zinc-500 font-normal group-hover:text-purple-500">Galang</span>
+        <div className="font-display font-bold text-xl tracking-tight text-zinc-900 group-hover:text-teal-600 transition-colors">
+          Patrick John <span className="text-zinc-500 font-normal group-hover:text-teal-500">Galang</span>
         </div>
       </a>
 
@@ -56,7 +56,7 @@ export function Header() {
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center gap-3 p-3 hover:bg-zinc-100 rounded-2xl transition-colors"
             >
-              <Palette className="w-4 h-4 text-purple-600" />
+              <Palette className="w-4 h-4 text-teal-600" />
               <span>Design Portfolio</span>
             </a>
             <a

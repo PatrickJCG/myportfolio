@@ -15,7 +15,7 @@ import { ParallaxBackground } from './components/ParallaxBackground';
 
 export default function App() {
   return (
-    <div className="bg-dot-grid min-h-screen selection:bg-purple-100 selection:text-purple-900 relative">
+    <div className="bg-dot-grid min-h-screen selection:bg-teal-100 selection:text-teal-900 relative">
       <ParallaxBackground />
       <div className="relative z-10">
         <Header />

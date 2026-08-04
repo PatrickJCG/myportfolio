@@ -32,7 +32,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           />
           <div className="absolute inset-0 z-20 bg-zinc-950/25 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center">
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/90 backdrop-blur-md text-zinc-900 rounded-full text-[11px] font-semibold shadow-md transform translate-y-1 group-hover/img:translate-y-0 transition-transform">
-              <Maximize2 className="w-3 h-3 text-purple-600" />
+              <Maximize2 className="w-3 h-3 text-teal-600" />
               Quick View
             </span>
           </div>
@@ -47,10 +47,10 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         {/* Compact Content Body */}
         <div className="p-4 sm:p-5 space-y-2">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-purple-600 block mb-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-teal-600 block mb-0.5">
               {project.categoryLabel}
             </span>
-            <h3 className="font-display text-base font-bold text-zinc-900 leading-snug group-hover:text-purple-600 transition-colors line-clamp-1">
+            <h3 className="font-display text-base font-bold text-zinc-900 leading-snug group-hover:text-teal-600 transition-colors line-clamp-1">
               {project.title}
             </h3>
           </div>

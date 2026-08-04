@@ -69,7 +69,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         <div className="md:w-1/2 p-6 md:p-8 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-purple-600 block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-teal-600 block mb-1">
                 {project.categoryLabel}
               </span>
               <h3 className="font-display text-2xl md:text-3xl font-bold text-zinc-900 leading-tight">
@@ -84,7 +84,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.highlights && project.highlights.length > 0 && (
               <div className="space-y-2 pt-2 border-t border-zinc-100">
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-purple-600" />
+                  <Layers className="w-3.5 h-3.5 text-teal-600" />
                   Key Deliverables & Highlights
                 </h4>
                 <ul className="space-y-1.5">

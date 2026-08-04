@@ -6,10 +6,10 @@ export function CodingProjects() {
   const parallaxOffset = useParallax(0.06);
 
   const getProjectIcon = (id: string) => {
-    if (id.includes('ai')) return <Bot className="w-6 h-6 text-blue-400" />;
+    if (id.includes('ai') || id.includes('3d')) return <Bot className="w-6 h-6 text-blue-400" />;
     if (id.includes('ccdi')) return <Building2 className="w-6 h-6 text-amber-400" />;
     if (id.includes('taichi')) return <Sprout className="w-6 h-6 text-emerald-400" />;
-    return <Globe className="w-6 h-6 text-purple-400" />;
+    return <Globe className="w-6 h-6 text-teal-400" />;
   };
 
   return (

@@ -12,7 +12,7 @@ export function About() {
           {/* Left Column: Role Overview & Dual Bios */}
           <div className="space-y-6 flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-semibold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-teal-50 text-teal-700 rounded-full text-xs font-semibold uppercase tracking-wider">
                 <Palette className="w-4 h-4" />
                 About Patrick
               </div>
@@ -23,9 +23,9 @@ export function About() {
 
             <div className="space-y-4 text-zinc-600 leading-relaxed text-sm md:text-base">
               {/* Primary Role Bio */}
-              <div className="bg-purple-50/70 p-6 rounded-3xl border border-purple-100/90 text-zinc-800 space-y-2 shadow-2xs">
-                <div className="flex items-center gap-2 font-bold text-purple-900 text-sm md:text-base">
-                  <Sparkles className="w-4 h-4 text-purple-600" />
+              <div className="bg-teal-50/70 p-6 rounded-3xl border border-teal-100/90 text-zinc-800 space-y-2 shadow-2xs">
+                <div className="flex items-center gap-2 font-bold text-teal-900 text-sm md:text-base">
+                  <Sparkles className="w-4 h-4 text-teal-600" />
                   <span>Digital & Web Design Focus (Primary Role)</span>
                 </div>
                 <p className="text-zinc-700 leading-relaxed text-sm">
@@ -51,11 +51,11 @@ export function About() {
             
             {/* Key Professional Profile Highlights Card */}
             <div className="bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-800 text-white p-7 rounded-3xl shadow-xl border border-zinc-800 flex-1 flex flex-col justify-between space-y-6 relative overflow-hidden">
-              <div className="absolute top-0 right-0 -mt-6 -mr-6 w-36 h-36 bg-purple-500/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute top-0 right-0 -mt-6 -mr-6 w-36 h-36 bg-teal-500/10 rounded-full blur-2xl pointer-events-none" />
               
               <div>
-                <div className="flex items-center gap-2 text-purple-400 font-bold text-xs uppercase tracking-wider mb-3">
-                  <Sparkles className="w-4 h-4 text-purple-400" />
+                <div className="flex items-center gap-2 text-teal-400 font-bold text-xs uppercase tracking-wider mb-3">
+                  <Sparkles className="w-4 h-4 text-teal-400" />
                   Professional Profile Summary
                 </div>
                 <h3 className="font-display text-xl md:text-2xl font-bold text-white mb-2">
@@ -68,7 +68,7 @@ export function About() {
 
               <div className="space-y-2.5 pt-2 border-t border-zinc-800 text-xs text-zinc-300">
                 <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0" />
                   <span>Primary: Digital & Web Layouts, Brand Systems & 3D Product Mockups</span>
                 </div>
                 <div className="flex items-center gap-2.5">
@@ -129,7 +129,7 @@ export function About() {
                 <div>
                   <h4 className="font-display text-base font-bold text-zinc-900 mb-4 pb-2 border-b border-zinc-200 flex items-center gap-2">
                     {cat.category.includes('Code') && <Code2 className="w-4 h-4 text-blue-600" />}
-                    {cat.category.includes('Design') && <Palette className="w-4 h-4 text-purple-600" />}
+                    {cat.category.includes('Design') && <Palette className="w-4 h-4 text-teal-600" />}
                     {cat.category.includes('IT') && <ShieldCheck className="w-4 h-4 text-emerald-600" />}
                     {cat.category.includes('AI') && <Cpu className="w-4 h-4 text-amber-600" />}
                     <span>{cat.category}</span>
