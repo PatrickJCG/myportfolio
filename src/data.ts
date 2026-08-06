@@ -33,26 +33,26 @@ import boothExactMockupImg from './assets/images/booth_exact_mockup.png';
 
 export const personalInfo: PersonalInfo = {
   name: "Patrick John Galang",
-  titles: ["Digital / Web Designer", "Entry-Level Junior Developer", "IT Staff"],
+  titles: ["Design Technologist", "Digital & Web Designer", "React Developer", "IT Administrator"],
   location: "Dau, Mabalacat City, Pampanga, Philippines",
   emails: ["patrickgalang.2024@gmail.com"],
-  phones: ["(+63) 949 302 3155", "(+63) 992 108 8936"],
-  summary: "Digital & Web Designer with 7+ years of experience crafting modern web interfaces, digital marketing assets, brand identities, and 3D product visual mockups, complemented by front-end React web development and IT administration capabilities as secondary roles.",
-  designBio: "As a Digital & Web Designer with 7+ years of experience at Tai Chi Newtech Inc. alongside successful client projects, I specialize in crafting clean, high-impact web layouts, brand identity systems, digital marketing assets, and 3D product mockups. I merge design aesthetics with technical precision to build visually compelling digital experiences.",
-  devBio: "As an Entry-Level Junior Developer (Secondary Role), I build clean, fast, and responsive web applications with React, TypeScript, and Vite. My background in software administration and graphic design gives me a unique edge in structuring user-centric interfaces, Atomic Design component architecture, and smooth user flows."
+  phones: ["(+63) 992 108 8936"],
+  summary: "I bridge the gap between design and engineering. I craft high-impact brand systems and UI layouts, seamlessly translating them into scalable, high-performance React applications.",
+  designBio: "As a Design Technologist with 7+ years of experience, I bridge high-end commercial design with pixel-perfect technical execution. I specialize in crafting clean, high-impact web layouts, brand identity systems, digital marketing assets, and 3D product mockups while engineering responsive React applications.",
+  devBio: "On the engineering front, I build clean, fast, and responsive web applications with React, TypeScript, and Vite. I specialize in translating complex brand identities and UI designs (from Figma and Canva Pro) directly into pixel-perfect React components using proper state management, custom hooks, and Atomic Design architecture."
 };
 
 export const codingProjects: CodingProject[] = [
   {
     id: "3d-ideation",
     title: "3D Ideation Web App",
-    subtitle: "React | Vite | JavaScript",
-    techStack: ["React", "Vite", "JavaScript", "Atomic Design", "React Hooks", "API Integration"],
-    description: "Built a custom React application that manages different AI agents to help generate product designs.",
+    subtitle: "React | Vite | JavaScript | Antigravity IDE",
+    techStack: ["React", "Vite", "Google Gen AI SDK", "Antigravity IDE", "Atomic Design", "React Hooks"],
+    description: "Developed a custom React web application for personal use, orchestrating specialized AI agents to generate creative inspiration and concepts for 3D product designs.",
     highlights: [
-      "Built a custom React application that manages different AI agents to help generate product designs.",
-      "Organized the project files using Atomic Design principles so the code is easy to read, scale, and reuse.",
-      "Used React hooks to smoothly manage complex data and keep the application running fast."
+      "Configured Vite environment variables to securely manage API keys and environment-specific settings.",
+      "Utilized Antigravity IDE and the Google Gen AI SDK to orchestrate multi-agent workflows, generating creative inspiration for 3D product concepts.",
+      "Structured application folders rigorously using Atomic Design methodology (atoms, molecules, organisms) for modularity and long-term scalability."
     ],
     tag: "Featured AI Web App",
     githubUrl: "https://github.com/PatrickJCG/3D-Ideation.git"
@@ -94,104 +94,85 @@ export const codingProjects: CodingProject[] = [
 export const workExperiences: WorkExperience[] = [
   {
     company: "Tai Chi Newtech Inc.",
-    role: "Graphic Designer & Marketing Specialist",
+    role: "UI/UX Designer & Technical Operations",
     period: "Dec 2018 - Feb 2026",
     location: "Philippines",
     itResponsibilities: [
-      "Evaluated and tested various software solutions to determine if they were a good technical and operational fit for the company's needs.",
-      "Successfully implemented and rolled out DingTalk across the organization to centralize team communication and management.",
-      "Improved company-wide daily workflows by setting up and managing tools like Trello for project tracking and ChatGPT for team productivity.",
-      "Managed essential IT infrastructure, including domain hosting setup via Bluehost and deploying company-wide antivirus software to secure business data."
+      "Evaluated and deployed operational software, managing the rollout of DingTalk and ChatGPT across teams to automate workflows and improve cross-department productivity.",
+      "Managed domain hosting setups, web deployments, and essential IT security protocols to ensure stable and secure business operations.",
+      "Provided technical troubleshooting and system administration, maintaining robust infrastructure for daily company activities."
     ],
     designResponsibilities: [
       {
-        title: "Vector & Logo Design",
-        description: "Created custom logos and vector assets using Illustrator and Adobe Fresco."
+        title: "Design Systems & Brand Architecture",
+        description: "Developed scalable vector assets, selected specialized typography, and built comprehensive brand systems, ensuring consistent visual identities across digital platforms."
       },
       {
-        title: "Photo Manipulation & AI",
-        description: "Retouched images, blended photos, and generated marketing assets using Photoshop and Adobe Firefly."
+        title: "UI Layouts & Design Handoffs",
+        description: "Architected intuitive layout structures and B2B interfaces. Focused on organizing design tokens, spacing, and styling to create clean, structured templates for seamless developer handoffs."
       },
       {
-        title: "Presentation & Layout Design",
-        description: "Built professional B2B pitch decks for agricultural clients and designed digital layouts using MS PowerPoint and Canva."
+        title: "Spatial UX & Product Modeling",
+        description: "Prototyped structural designs, compliant mechanisms, and 3D product mockups, applying functional user-experience principles to physical and digital models."
       },
       {
-        title: "3D Modeling & Product Design",
-        description: "Modeled product mock-ups using Blender 3D."
+        title: "Asset Optimization",
+        description: "Processed, compressed, and optimized digital assets, alongside generating AI imagery using Adobe Firefly for high-performance web integration."
       }
     ],
     generalResponsibilities: [
-      "Strategic Marketing & Branding: Boost brand visibility and customer engagement through marketing plans. Enhance company identity with effective branding strategies.",
-      "Project Management & Coordination: Lead projects to completion, collaborate across teams to improve efficiency, and manage timelines using Trello.",
-      "Design & Print Production: Produce design materials (brochures, posters, ID cards, etc.) and ensure high-quality pre-press printing.",
-      "Sales & Event Support: Create engaging marketing materials with sales and technical teams, support event marketing, and manage booths."
+      "Strategic Operations & Branding: Formulate brand strategy and digital guidelines for cohesive commercial execution across web and print.",
+      "Workflow & Project Management: Coordinate cross-department projects, streamline asset delivery pipelines, and manage timelines using Trello.",
+      "Pre-Press & Digital Asset Production: Produce high-resolution production-ready print collateral and optimized web graphics.",
+      "Cross-Functional Team Collaboration: Partner with engineering, sales, and technical teams to design B2B product collateral and event media."
     ]
   }
 ];
 
 export const skillCategories: SkillCategory[] = [
   {
-    category: "Digital & Web Design (Primary Role)",
+    category: "Design & Prototyping",
     skills: [
-      { name: "Figma", badge: "UI/UX & Web" },
+      { name: "Figma", badge: "UI/UX & Prototyping" },
       { name: "Photoshop", badge: "Digital Graphics" },
-      { name: "Illustrator", badge: "Vector & Logos" },
+      { name: "Illustrator", badge: "Vector & Branding" },
       { name: "Blender 3D", badge: "3D Visuals & Mockups" },
-      { name: "Fresco", badge: "Digital Drawing" },
-      { name: "Adobe Firefly", badge: "Generative AI" },
+      { name: "Fresco", badge: "Digital Artwork" },
+      { name: "Adobe XD", badge: "UI Prototyping" },
       { name: "Canva", badge: "Digital Layouts" },
       { name: "MS PowerPoint", badge: "B2B Pitch Decks" },
-      { name: "Adobe XD", badge: "UI Prototyping" },
-      { name: "Adobe Express", badge: "Social Media Assets" },
-      { name: "CapCut", badge: "Video Editing" }
+      { name: "Typography", badge: "Design System" },
+      { name: "CapCut", badge: "Video Production" }
     ]
   },
   {
-    category: "Front-End Web Development (Secondary Role)",
+    category: "Engineering",
     skills: [
-      { name: "JavaScript", badge: "Language" },
       { name: "React", badge: "Framework" },
       { name: "TypeScript", badge: "Typed JS" },
-      { name: "HTML5", badge: "Semantic Web" },
-      { name: "CSS3 & Tailwind", badge: "Styling" },
+      { name: "Tailwind CSS", badge: "Styling" },
+      { name: "JavaScript", badge: "Language" },
       { name: "Vite", badge: "Build Tool" },
+      { name: "HTML5 / CSS3", badge: "Semantic Web" },
       { name: "Git", badge: "VCS" },
       { name: "npm", badge: "Package Manager" },
-      { name: "Atomic Design Structure", badge: "Architecture" },
-      { name: "React Hooks (useContext)", badge: "State" },
-      { name: "API Connections", badge: "Integration" }
+      { name: "Atomic Design", badge: "Architecture" },
+      { name: "React Hooks", badge: "State Management" },
+      { name: "API Integrations", badge: "Connections" }
     ]
   },
   {
-    category: "IT Administration & Infrastructure (Secondary Role)",
+    category: "AI & Infrastructure",
     skills: [
-      { name: "Software Evaluation", badge: "IT Admin" },
-      { name: "Cloud Hosting (Bluehost)", badge: "Infrastructure" },
-      { name: "Workspace Automation", badge: "Workflows" },
-      { name: "IT Security Basics", badge: "Security" },
-      { name: "DingTalk Rollout", badge: "Team Ops" },
-      { name: "Trello Management", badge: "Project Ops" }
-    ]
-  },
-  {
-    category: "AI & Productivity",
-    skills: [
-      { name: "Gemini", badge: "AI Agent" },
+      { name: "Antigravity IDE", badge: "Agentic AI Coding" },
+      { name: "Gen AI SDK / Gemini", badge: "AI Agents" },
       { name: "ChatGPT", badge: "AI Productivity" },
-      { name: "Adobe Firefly", badge: "Creative AI" }
-    ]
-  },
-  {
-    category: "Soft Skills & Languages",
-    skills: [
-      { name: "Creative Vision" },
-      { name: "Proactive Problem Solving" },
-      { name: "Versatile" },
-      { name: "Strong Work Ethics" },
-      { name: "Multi-tasking" },
-      { name: "English (Fluent)", badge: "Language" },
-      { name: "Filipino (Native)", badge: "Language" }
+      { name: "Adobe Firefly", badge: "Generative AI" },
+      { name: "Cloud Hosting (Bluehost)", badge: "Infrastructure" },
+      { name: "IT Security Basics", badge: "Security" },
+      { name: "Workflow Automation", badge: "Operations" },
+      { name: "Software Evaluation", badge: "Tech Ops" },
+      { name: "DingTalk & Trello", badge: "Team Management" }
     ]
   }
 ];

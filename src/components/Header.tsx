@@ -1,8 +1,25 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Menu, X, Code2, Palette, Briefcase, User, Mail } from 'lucide-react';
+import { useViewMode } from '../context/RouteContext';
+import { portfolioConfigs } from '../config/portfolioConfig';
+
+type MobileIconName = 'Palette' | 'Code2' | 'Briefcase' | 'User' | 'Mail';
+
+function MobileIcon({ name }: { name: MobileIconName }): React.ReactElement {
+  const icons: Record<MobileIconName, React.ReactElement> = {
+    Palette: <Palette className="w-4 h-4 text-teal-600" />,
+    Code2: <Code2 className="w-4 h-4 text-blue-600" />,
+    Briefcase: <Briefcase className="w-4 h-4 text-emerald-600" />,
+    User: <User className="w-4 h-4 text-amber-600" />,
+    Mail: <Mail className="w-4 h-4 text-red-500" />,
+  };
+  return icons[name];
+}
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mode = useViewMode();
+  const { nav } = portfolioConfigs[mode];
 
   return (
     <header className="py-4 px-6 md:px-12 flex items-center justify-between sticky top-0 bg-white/85 backdrop-blur-md z-40 border-b border-zinc-200/60 shadow-2xs">
@@ -12,13 +29,13 @@ export function Header() {
         </div>
       </a>
 
-      {/* Desktop Navigation */}
+      {/* Desktop Navigation — driven by mode config */}
       <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-600">
-        <a href="#work" className="hover:text-zinc-900 transition-colors">Digital & Web Showcase</a>
-        <a href="#coding" className="hover:text-zinc-900 transition-colors">Web Development</a>
-        <a href="#experience" className="hover:text-zinc-900 transition-colors">Experience</a>
-        <a href="#about" className="hover:text-zinc-900 transition-colors">Skills & Bio</a>
-        <a href="#contact" className="hover:text-zinc-900 transition-colors">Contact</a>
+        {nav.desktopLinks.map((link) => (
+          <a key={link.href} href={link.href} className="hover:text-zinc-900 transition-colors">
+            {link.label}
+          </a>
+        ))}
       </nav>
 
       <div className="flex items-center gap-3">
@@ -39,55 +56,24 @@ export function Header() {
         </button>
       </div>
 
-      {/* Mobile Drawer Navigation */}
+      {/* Mobile Drawer Navigation — driven by mode config */}
       {mobileMenuOpen && (
         <div className="md:hidden fixed inset-x-0 top-[65px] bg-white/95 backdrop-blur-xl border-b border-zinc-200/80 p-6 space-y-4 shadow-xl z-50 animate-fade-in">
           <nav className="flex flex-col gap-3 font-medium text-sm text-zinc-700">
-            <a
-              href="#coding"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-3 p-3 hover:bg-zinc-100 rounded-2xl transition-colors"
-            >
-              <Code2 className="w-4 h-4 text-blue-600" />
-              <span>Coding & Web Projects</span>
-            </a>
-            <a
-              href="#work"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-3 p-3 hover:bg-zinc-100 rounded-2xl transition-colors"
-            >
-              <Palette className="w-4 h-4 text-teal-600" />
-              <span>Design Portfolio</span>
-            </a>
-            <a
-              href="#experience"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-3 p-3 hover:bg-zinc-100 rounded-2xl transition-colors"
-            >
-              <Briefcase className="w-4 h-4 text-emerald-600" />
-              <span>Work Experience</span>
-            </a>
-            <a
-              href="#about"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-3 p-3 hover:bg-zinc-100 rounded-2xl transition-colors"
-            >
-              <User className="w-4 h-4 text-amber-600" />
-              <span>Skills & Bio</span>
-            </a>
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-3 p-3 hover:bg-zinc-100 rounded-2xl transition-colors"
-            >
-              <Mail className="w-4 h-4 text-red-500" />
-              <span>Contact Me</span>
-            </a>
+            {nav.mobileLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-3 p-3 hover:bg-zinc-100 rounded-2xl transition-colors"
+              >
+                <MobileIcon name={link.iconName} />
+                <span>{link.label}</span>
+              </a>
+            ))}
           </nav>
         </div>
       )}
     </header>
   );
 }
-
-

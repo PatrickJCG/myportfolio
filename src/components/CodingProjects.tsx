@@ -1,8 +1,11 @@
 import { Code2, Bot, Layers, Cpu, CheckCircle2, Building2, Sprout, Globe, ExternalLink, Github } from 'lucide-react';
-import { codingProjects } from '../data';
 import { useParallax } from '../hooks/useParallax';
+import { useViewMode } from '../context/RouteContext';
+import { getFilteredCodingProjects } from '../config/portfolioConfig';
 
 export function CodingProjects() {
+  const mode = useViewMode();
+  const codingProjects = getFilteredCodingProjects(mode);
   const parallaxOffset = useParallax(0.06);
 
   const getProjectIcon = (id: string) => {
@@ -23,11 +26,15 @@ export function CodingProjects() {
       <div className="mb-12 relative z-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">
           <Code2 className="w-4 h-4" />
-          Software & Web Development
+          {mode === 'dev' ? 'Front-End Engineering' : 'Software & Design Engineering'}
         </div>
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-900 mb-3">Coding & Web Projects</h2>
+        <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-900 mb-3">
+          {mode === 'dev' ? 'React & Engineering Projects' : 'Digital Product & AI Engineering'}
+        </h2>
         <p className="text-zinc-600 max-w-2xl text-base md:text-lg">
-          Web applications and corporate platform initial designs organized concisely in structured cards.
+          {mode === 'dev'
+            ? 'React applications and AI-powered tools built with TypeScript, Vite, and Atomic Design component architecture.'
+            : 'Web applications, AI tools, and corporate web platforms engineered with React, TypeScript, and Atomic Design component architecture.'}
         </p>
       </div>
 

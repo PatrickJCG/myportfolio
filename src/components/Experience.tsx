@@ -20,7 +20,7 @@ export function Experience() {
         </div>
         <h2 className="font-display text-3xl md:text-4xl font-bold text-zinc-900 mb-3">Work Experience</h2>
         <p className="text-zinc-600 max-w-2xl text-base md:text-lg">
-          7+ years of experience leading graphic design, brand identity, digital marketing, and B2B collateral creation, alongside IT support.
+          7+ years of experience simultaneously driving commercial design, brand systems, front-end development, and IT infrastructure operations.
         </p>
       </div>
 
@@ -39,10 +39,10 @@ export function Experience() {
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                   <h3 className="font-display text-2xl font-bold text-zinc-900">
-                    Graphic Designer & Marketing Specialist
+                    {exp.role}
                   </h3>
-                  <span className="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200/80 rounded-full text-xs font-semibold">
-                    + Secondary IT Staff Role
+                  <span className="px-3 py-1 bg-teal-50 text-teal-800 border border-teal-200/80 rounded-full text-xs font-semibold">
+                    UI/UX & Technical Operations
                   </span>
                 </div>
               </div>
@@ -52,15 +52,15 @@ export function Experience() {
               </div>
             </div>
 
-            {/* Main Content Layout: Graphic Design Prominent (Left/Main), IT Staff Secondary (Right) */}
+            {/* Combined Dual Operations Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-8">
               
-              {/* PRIMARY: Graphic Design & Marketing Highlights (Spans 2 Columns) */}
+              {/* Design & Creative Engineering */}
               <div className="lg:col-span-2 bg-teal-50/60 rounded-3xl p-7 border border-teal-100 space-y-5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5 text-teal-900 font-bold font-display text-xl">
                     <Sparkles className="w-6 h-6 text-teal-600" />
-                    <span>Graphic Design & Creative Highlights (Primary Role)</span>
+                    <span>Design & Visual Systems</span>
                   </div>
                   <span className="hidden sm:inline-block px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-xs font-semibold">
                     7+ Years
@@ -80,11 +80,11 @@ export function Experience() {
                 </div>
               </div>
 
-              {/* SECONDARY: IT Staff Support Responsibilities (Compact 1 Column) */}
+              {/* Technical & Systems Operations */}
               <div className="lg:col-span-1 bg-zinc-50/90 rounded-3xl p-6 border border-zinc-200/80 space-y-4">
                 <div className="flex items-center gap-2 text-zinc-900 font-bold font-display text-base">
                   <Terminal className="w-4 h-4 text-blue-600" />
-                  <span>IT Staff Support (Secondary)</span>
+                  <span>Technical & IT Operations</span>
                 </div>
                 <ul className="space-y-3">
                   {exp.itResponsibilities.map((item, i) => (
@@ -102,7 +102,7 @@ export function Experience() {
             <div className="mt-8 pt-6 border-t border-zinc-100">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-4 flex items-center gap-2">
                 <Layers className="w-4 h-4 text-teal-600" />
-                Marketing Strategy, Print Production & Campaign Operations
+                Cross-Functional Strategy & Campaign Operations
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm text-zinc-600">
                 {exp.generalResponsibilities.map((resp, i) => (

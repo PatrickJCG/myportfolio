@@ -1,14 +1,18 @@
 import { Mail, MapPin, Phone, GraduationCap } from 'lucide-react';
 import { personalInfo } from '../data';
+import { useViewMode } from '../context/RouteContext';
+import { portfolioConfigs } from '../config/portfolioConfig';
 
 export function Contact() {
+  const mode = useViewMode();
+  const config = portfolioConfigs[mode];
   return (
     <footer id="contact" className="py-20 px-6 md:px-12 max-w-6xl mx-auto border-t border-zinc-200/60">
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-12">
         <div className="space-y-6">
           <h2 className="font-display text-4xl md:text-5xl font-bold text-zinc-900 tracking-tight">Let's Connect & Work Together</h2>
           <p className="text-zinc-600 max-w-md text-base md:text-lg">
-            Whether you have an opening for a Front-End Developer, need graphic design & branding expertise, or IT administration support, feel free to reach out.
+            {config.contactTagline}
           </p>
           
           <div className="flex flex-col gap-4 mt-6">

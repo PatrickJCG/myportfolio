@@ -3,35 +3,27 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { CodingProjects } from './components/CodingProjects';
-import { Portfolio } from './components/Portfolio';
-import { Experience } from './components/Experience';
-import { About } from './components/About';
-import { Contact } from './components/Contact';
-import { ScrollToTop } from './components/ScrollToTop';
-import { ParallaxBackground } from './components/ParallaxBackground';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { PortfolioPage } from './pages/PortfolioPage';
 
 export default function App() {
   return (
-    <div className="bg-dot-grid min-h-screen selection:bg-teal-100 selection:text-teal-900 relative">
-      <ParallaxBackground />
-      <div className="relative z-10">
-        <Header />
-        <main>
-          <Hero />
-          <Portfolio />
-          <CodingProjects />
-          <Experience />
-          <About />
-        </main>
-        <Contact />
-        <ScrollToTop />
-      </div>
-    </div>
+    <Routes>
+      {/* Root: Design Technologist — full hybrid view */}
+      <Route path="/" element={<PortfolioPage mode="hybrid" />} />
+
+      {/* /dev: Front-End React Developer — engineering-focused view */}
+      <Route path="/dev" element={<PortfolioPage mode="dev" />} />
+
+      {/* /design: Digital & Web Designer — creative/branding-focused view */}
+      <Route path="/design" element={<PortfolioPage mode="design" />} />
+
+      {/* Fallback: redirect unknown routes to root */}
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
+
 
 
 
