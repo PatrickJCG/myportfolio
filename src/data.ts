@@ -39,55 +39,80 @@ export const personalInfo: PersonalInfo = {
   phones: ["(+63) 992 108 8936"],
   summary: "I bridge the gap between design and engineering. I craft high-impact brand systems and UI layouts, seamlessly translating them into scalable, high-performance React applications.",
   designBio: "As a Design Technologist with 7+ years of experience, I bridge high-end commercial design with pixel-perfect technical execution. I specialize in crafting clean, high-impact web layouts, brand identity systems, digital marketing assets, and 3D product mockups while engineering responsive React applications.",
-  devBio: "On the engineering front, I build clean, fast, and responsive web applications with React, TypeScript, and Vite. I specialize in translating complex brand identities and UI designs (from Figma and Canva Pro) directly into pixel-perfect React components using proper state management, custom hooks, and Atomic Design architecture."
+  devBio: "On the engineering front, I build clean, fast, and responsive web applications with React, TypeScript, and Vite. My background in commercial graphic design allows me to accurately interpret visual brand identities and provided UI mockups, translating them directly into precise React components using proper state management, React hooks, and Atomic Design architecture."
 };
 
 export const codingProjects: CodingProject[] = [
   {
     id: "3d-ideation",
-    title: "3D Ideation Web App",
-    subtitle: "React | Vite | JavaScript | Antigravity IDE",
-    techStack: ["React", "Vite", "Google Gen AI SDK", "Antigravity IDE", "Atomic Design", "React Hooks"],
-    description: "Developed a custom React web application for personal use, orchestrating specialized AI agents to generate creative inspiration and concepts for 3D product designs.",
+    title: "3D Ideation & Manufacturing Web App",
+    subtitle: "React | Vite | Gen AI SDK | Bambu Lab Hardware",
+    techStack: ["React", "Vite", "Gen AI SDK", "Bambu Lab Hardware", "Atomic Design", "React Hooks"],
+    description: "Developed a custom React web application integrated with generative AI to generate creative 3D product designs, directly facilitating localized manufacturing.",
     highlights: [
-      "Configured Vite environment variables to securely manage API keys and environment-specific settings.",
-      "Utilized Antigravity IDE and the Google Gen AI SDK to orchestrate multi-agent workflows, generating creative inspiration for 3D product concepts.",
-      "Structured application folders rigorously using Atomic Design methodology (atoms, molecules, organisms) for modularity and long-term scalability."
+      "Orchestrated multi-agent workflows utilizing the Google Gen AI SDK.",
+      "Configured Vite environment variables and organized project files rigorously using Atomic Design principles.",
+      "Managed localized manufacturing workflows utilizing automated Bambu Lab P2S printing hardware to produce the generated structural designs."
     ],
     tag: "Featured AI Web App",
     githubUrl: "https://github.com/PatrickJCG/3D-Ideation.git"
   },
   {
     id: "ccdi-website",
-    title: "Clarkbase Construction Dev't Inc. (CCDI) Website Initial Design",
+    title: "Clarkbase Construction Dev't Inc. (CCDI) Web Platform",
     subtitle: "React | TypeScript | Tailwind CSS | Vite",
-    techStack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Atomic Design", "Responsive Layout"],
-    description: "Designed and prototyped the initial corporate web platform for Clarkbase Construction Dev't Inc., featuring structured project portfolios, construction service breakdowns, and modern interactive UI components.",
+    techStack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Atomic Design"],
+    description: "Developed the initial corporate web platform featuring structured project portfolios, construction service breakdowns, and modern interactive UI components.",
     highlights: [
-      "Architected clean component layout using Atomic Design structure (atoms, molecules, organisms) for modularity.",
-      "Built interactive project portfolio showcases and service breakdown components tailored for construction clients.",
-      "Implemented responsive UI with Tailwind CSS and TypeScript for robust type safety and smooth user experience."
+      "Architected clean component layouts using the Atomic Design structure for strict modularity.",
+      "Implemented a responsive, type-safe interface utilizing Tailwind CSS and TypeScript.",
+      "Interpreted visual branding into scalable developer handoffs."
     ],
-    tag: "Corporate Web Design",
+    tag: "Corporate Web Platform",
     imageUrl: ccdiWebsiteMockupImg,
     demoUrl: "https://ccdi-website.vercel.app/",
     githubUrl: "https://github.com/patrickgalang/ccdi-website"
   },
   {
     id: "taichi-website",
-    title: "Tai Chi Newtech Inc. Showcase Website Initial Design",
+    title: "Tai Chi Newtech Inc. Corporate Showcase",
     subtitle: "React | TypeScript | Tailwind CSS | Vite",
-    techStack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Atomic Design", "Product Showcase"],
-    description: "Created the initial digital web platform design for Tai Chi Newtech Inc., featuring specialized agricultural product catalogs, animal feed additive specifications, and corporate branding assets.",
+    techStack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Atomic Design"],
+    description: "Created the digital web platform design featuring specialized agricultural product catalogs, animal feed additive specifications, and corporate branding assets.",
     highlights: [
-      "Designed an intuitive product catalog and interactive showcase for agricultural & feed additive product lines.",
-      "Seamlessly integrated Tai Chi's brand identity, B2B marketing assets, and technical product specifications.",
-      "Structured with scalable React & TypeScript components built with Atomic Design architecture."
+      "Seamlessly translated Tai Chi's brand identity and B2B marketing assets into technical product specifications.",
+      "Structured the interface with scalable React & TypeScript components built with Atomic Design architecture."
     ],
-    tag: "Product & Corporate Web Design",
+    tag: "Product & Corporate Web Showcase",
     imageUrl: taichiWebsiteMockupImg,
     demoUrl: "https://taichi-website-l6kx.vercel.app/",
     githubUrl: "https://github.com/patrickgalang/taichi-newtech-showcase"
+  },
+  {
+    id: "internal-automations",
+    title: "Internal Business & Workflow Automations",
+    subtitle: "DingTalk Workflows | Spreadsheet Logic | Operations Architecture",
+    techStack: ["DingTalk Workflows", "Spreadsheet Logic", "Workflow Architecture", "Process Automation"],
+    description: "Built internal operational systems and automated workflows to streamline company processes, approvals, financial calculations, and inventory tracking.",
+    highlights: [
+      "Designed automated DingTalk form workflows (Travel, Leave, IT Requisitions, Expense Requests), architecting strict initiator-to-approver hierarchies.",
+      "Developed functional spreadsheet logic to automate marketing fee calculations, client invoicing, and inventory management."
+    ],
+    tag: "Internal Operational Tool"
+  },
+  {
+    id: "rick-and-morty-api-explorer",
+    title: "Rick and Morty REST API Explorer",
+    subtitle: "React 19 | Vite 8 | React Router 7 | REST API | CSS Architecture",
+    techStack: ["React 19", "Vite 8", "React Router 7", "REST API", "CSS Architecture"],
+    description: "A personal technical sandbox project developed to master modern React 19 architecture. Engineered a responsive web application leveraging a RESTful API to execute real-time data querying, multi-criteria filtering, and persistent data tracking.",
+    highlights: [
+      "Engineered robust state management utilizing React Hooks and the Context API, integrating with browser localStorage for persistent bookmarking and cross-session data synchronization.",
+      "Architected dynamic client-side routing using React Router 7, including parameterized detail pages and custom graceful error handling for asynchronous data fetching.",
+      "Designed a lightweight, highly responsive UI system using Vanilla CSS variables, Grid, and Flexbox, featuring animated skeleton loaders and optimized SVG assets."
+    ],
+    tag: "REST API Web Application",
+    githubUrl: "https://github.com/PatrickJCG/rick-and-morty-explorer.git"
   }
 ];
 
@@ -98,26 +123,22 @@ export const workExperiences: WorkExperience[] = [
     period: "Dec 2018 - Feb 2026",
     location: "Philippines",
     itResponsibilities: [
-      "Evaluated and deployed operational software, managing the rollout of DingTalk and ChatGPT across teams to automate workflows and improve cross-department productivity.",
-      "Managed domain hosting setups, web deployments, and essential IT security protocols to ensure stable and secure business operations.",
-      "Provided technical troubleshooting and system administration, maintaining robust infrastructure for daily company activities."
+      "Workflow Automation & Integrations: Designed and deployed automated internal forms (Travel, Leave, IT Equipment, Department Expenses) integrating directly with DingTalk, mapping complex approval hierarchies from initiator to final approver.",
+      "Internal Tooling & Business Logic: Architected custom spreadsheet tools leveraging functional logic to automate inventory tracking, calculate marketing service fees, and generate client service invoices.",
+      "Infrastructure & Security Management: Managed domain hosting setups, web deployments, and essential IT security protocols to ensure stable business operations."
     ],
     designResponsibilities: [
       {
-        title: "Design Systems & Brand Architecture",
-        description: "Developed scalable vector assets, selected specialized typography, and built comprehensive brand systems, ensuring consistent visual identities across digital platforms."
+        title: "Visual Layouts & Reusable Templates",
+        description: "Designed structured layouts and professional B2B visual assets. Built organized, modular design templates to ensure visual consistency across deliverables."
       },
       {
-        title: "UI Layouts & Design Handoffs",
-        description: "Architected intuitive layout structures and B2B interfaces. Focused on organizing design tokens, spacing, and styling to create clean, structured templates for seamless developer handoffs."
+        title: "Layout Optimization & Asset Management",
+        description: "Processed, compressed, and rigorously organized vector assets and typography to maintain strict brand standards across diverse media formats."
       },
       {
-        title: "Spatial UX & Product Modeling",
-        description: "Prototyped structural designs, compliant mechanisms, and 3D product mockups, applying functional user-experience principles to physical and digital models."
-      },
-      {
-        title: "Asset Optimization",
-        description: "Processed, compressed, and optimized digital assets, alongside generating AI imagery using Adobe Firefly for high-performance web integration."
+        title: "Spatial UX & Structural Modeling",
+        description: "Prototyped physical structural designs and compliant mechanisms, applying functional usability principles to digital and physical product mockups."
       }
     ],
     generalResponsibilities: [
@@ -125,6 +146,48 @@ export const workExperiences: WorkExperience[] = [
       "Workflow & Project Management: Coordinate cross-department projects, streamline asset delivery pipelines, and manage timelines using Trello.",
       "Pre-Press & Digital Asset Production: Produce high-resolution production-ready print collateral and optimized web graphics.",
       "Cross-Functional Team Collaboration: Partner with engineering, sales, and technical teams to design B2B product collateral and event media."
+    ]
+  }
+];
+
+export const devSkillCategories: SkillCategory[] = [
+  {
+    category: "Frontend Engineering",
+    skills: [
+      { name: "React", badge: "Framework" },
+      { name: "TypeScript", badge: "Typed JS" },
+      { name: "Tailwind CSS", badge: "Styling" },
+      { name: "Vite", badge: "Build Tool" },
+      { name: "Git", badge: "VCS" },
+      { name: "HTML5 / CSS3", badge: "Semantic Web" }
+    ]
+  },
+  {
+    category: "Architecture & Logic",
+    skills: [
+      { name: "Atomic Design", badge: "Architecture" },
+      { name: "React Hooks", badge: "State Management" },
+      { name: "API Integrations", badge: "Connections" },
+      { name: "State Management", badge: "Logic" },
+      { name: "Excel Data Workflows", badge: "Automation" }
+    ]
+  },
+  {
+    category: "AI & Development Infrastructure",
+    skills: [
+      { name: "Antigravity IDE", badge: "Agentic AI Coding" },
+      { name: "Google Gen AI SDK", badge: "AI SDK" },
+      { name: "Prompt Engineering", badge: "AI Workflows" },
+      { name: "Cloud Hosting", badge: "Deployment" }
+    ]
+  },
+  {
+    category: "Design Interpretation",
+    skills: [
+      { name: "Canva Pro", badge: "Layout & Assets" },
+      { name: "Typography Selection", badge: "Tokens" },
+      { name: "Layout Optimization", badge: "UI Precision" },
+      { name: "Adobe XD", badge: "Basic Prototyping" }
     ]
   }
 ];

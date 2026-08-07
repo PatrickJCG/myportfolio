@@ -12,6 +12,7 @@ export function CodingProjects() {
     if (id.includes('ai') || id.includes('3d')) return <Bot className="w-6 h-6 text-blue-400" />;
     if (id.includes('ccdi')) return <Building2 className="w-6 h-6 text-amber-400" />;
     if (id.includes('taichi')) return <Sprout className="w-6 h-6 text-emerald-400" />;
+    if (id.includes('excel') || id.includes('inventory') || id.includes('internal') || id.includes('automations')) return <Layers className="w-6 h-6 text-teal-400" />;
     return <Globe className="w-6 h-6 text-teal-400" />;
   };
 
@@ -33,22 +34,22 @@ export function CodingProjects() {
         </h2>
         <p className="text-zinc-600 max-w-2xl text-base md:text-lg">
           {mode === 'dev'
-            ? 'React applications and AI-powered tools built with TypeScript, Vite, and Atomic Design component architecture.'
+            ? 'React applications, AI integrations, and automated internal systems built with TypeScript, Vite, and Atomic Design architecture.'
             : 'Web applications, AI tools, and corporate web platforms engineered with React, TypeScript, and Atomic Design component architecture.'}
         </p>
       </div>
 
-      {/* Horizontal Grid Layout (3 Cards Aligned Horizontally) */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 auto-rows-fr">
+      {/* 3 Cards per line grid layout */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 auto-rows-fr">
         {codingProjects.map((project) => (
           <div 
             key={project.id} 
-            className="bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-800 text-white rounded-3xl p-6 md:p-7 shadow-xl border border-zinc-800 hover:border-zinc-700 transition-all hover:-translate-y-1 flex flex-col justify-between relative overflow-hidden group"
+            className="bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-800 text-white rounded-3xl p-6 shadow-xl border border-zinc-800 hover:border-zinc-700 transition-all hover:-translate-y-1 flex flex-col justify-between relative overflow-hidden group"
           >
             {/* Ambient Background Glow */}
             <div className="absolute top-0 right-0 -mt-8 -mr-8 w-40 h-40 bg-blue-600/10 rounded-full blur-2xl pointer-events-none" />
 
-            <div className="relative z-10 space-y-5">
+            <div className="relative z-10 space-y-4">
 
               {/* Header Badge & Icon */}
               <div className="flex items-center justify-between gap-2">
@@ -62,7 +63,7 @@ export function CodingProjects() {
 
               {/* Title & Subtitle */}
               <div>
-                <h3 className="font-display text-xl font-bold text-white group-hover:text-blue-300 transition-colors leading-snug mb-1">
+                <h3 className="font-display text-lg md:text-xl font-bold text-white group-hover:text-blue-300 transition-colors leading-snug mb-1">
                   {project.title}
                 </h3>
                 <span className="text-zinc-400 text-xs font-mono">
@@ -76,12 +77,12 @@ export function CodingProjects() {
               </p>
 
               {/* Features List */}
-              <div className="space-y-2 pt-2 border-t border-zinc-800">
+              <div className="space-y-1.5 pt-3 border-t border-zinc-800">
                 <h4 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5 text-blue-400" />
                   Key Implementation
                 </h4>
-                <ul className="space-y-1.5">
+                <ul className="space-y-1">
                   {project.highlights.map((highlight, idx) => (
                     <li key={idx} className="flex items-start gap-2 text-zinc-300 text-xs">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
@@ -92,8 +93,8 @@ export function CodingProjects() {
               </div>
 
               {/* Tech Stack Badges */}
-              <div className="pt-2 border-t border-zinc-800">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-2 flex items-center gap-1.5">
+              <div className="pt-3 border-t border-zinc-800">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5 flex items-center gap-1.5">
                   <Cpu className="w-3.5 h-3.5 text-blue-400" />
                   Tech Stack
                 </div>
@@ -101,7 +102,7 @@ export function CodingProjects() {
                   {project.techStack.map((tech, idx) => (
                     <span 
                       key={idx} 
-                      className="px-2.5 py-1 bg-zinc-800/90 text-zinc-200 border border-zinc-700/60 rounded-lg text-[11px] font-medium"
+                      className="px-2.5 py-0.5 bg-zinc-800/90 text-zinc-200 border border-zinc-700/60 rounded-lg text-[11px] font-medium"
                     >
                       {tech}
                     </span>
@@ -112,13 +113,13 @@ export function CodingProjects() {
 
             {/* Bottom Action Buttons */}
             {(project.demoUrl || project.githubUrl) && (
-              <div className="relative z-10 pt-6 mt-4 border-t border-zinc-800/80 flex items-center gap-2">
+              <div className="relative z-10 pt-4 mt-4 border-t border-zinc-800/80 flex items-center gap-2">
                 {project.demoUrl && (
                   <a 
                     href={project.demoUrl} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors shadow-md"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-colors shadow-md"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     Visit Website
@@ -129,7 +130,7 @@ export function CodingProjects() {
                     href={project.githubUrl} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center p-2.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white rounded-xl transition-colors border border-zinc-700/60"
+                    className="inline-flex items-center justify-center p-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white rounded-xl transition-colors border border-zinc-700/60"
                     aria-label="Code Repository"
                     title="Source Code Repository"
                   >

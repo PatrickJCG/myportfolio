@@ -8,6 +8,7 @@ import { ViewMode } from '../context/RouteContext';
 import { SkillCategory, CodingProject, Project } from '../types';
 import {
   skillCategories,
+  devSkillCategories,
   codingProjects as allCodingProjects,
   projects as allProjects,
 } from '../data';
@@ -102,11 +103,11 @@ const devHero: HeroConfig = {
     { label: 'API & AI Integrations', style: 'emerald' },
   ],
   summary:
-    'I build clean, responsive web applications with React, TypeScript, and Vite. I specialize in translating complex visual design systems and UI prototypes (Figma, Canva Pro) directly into pixel-perfect React components using clean state management, custom hooks, and Atomic Design component architecture.',
+    'I build fast, scalable React applications utilizing modern frontend workflows. My background in graphic design allows me to accurately interpret visual brand identities and translate them into precise, pixel-perfect UIs.',
   stats: [
-    { value: '3+ Apps', label: 'React Projects Shipped & Deployed', colorClass: 'text-teal-600', iconName: 'Award' },
-    { value: 'Core Stack', label: 'React, TypeScript, Tailwind CSS, Git', colorClass: 'text-blue-600', iconName: 'Wrench' },
-    { value: 'Expertise', label: 'API Integration, Atomic Design, Vite', colorClass: 'text-emerald-600', iconName: 'Briefcase' },
+    { value: '5 Apps', label: 'React & Systems Projects', colorClass: 'text-teal-600', iconName: 'Award' },
+    { value: 'Core Stack', label: 'React, TypeScript, Tailwind CSS, Vite', colorClass: 'text-blue-600', iconName: 'Wrench' },
+    { value: 'Expertise', label: 'Atomic Design, API Integration, Excel Logic', colorClass: 'text-emerald-600', iconName: 'Briefcase' },
   ],
   ctas: [
     { label: 'View Engineering Projects', href: '#coding', style: 'primary', iconName: 'Code2' },
@@ -217,14 +218,14 @@ export const portfolioConfigs: Record<ViewMode, PortfolioConfig> = {
     hero: devHero,
     nav: devNav,
     allowedProjectCategories: [],
-    skillCategoryNames: ['Engineering', 'AI & Infrastructure'],
-    aboutTitle: 'Front-End React Developer',
+    skillCategoryNames: ['Frontend Engineering', 'Architecture & Logic', 'AI & Development Infrastructure', 'Design Interpretation'],
+    aboutTitle: 'Front-End Engineering & Systems',
     aboutProfileSummary:
-      'Translating complex visual design systems and UI layouts (from Figma and Canva Pro) directly into responsive, pixel-perfect Vite/React applications using clean state management, React hooks, and Atomic Design component architecture.',
+      'On the engineering front, I build clean, fast, and responsive web applications with React, TypeScript, and Vite. My background in commercial graphic design allows me to accurately interpret visual brand identities and provided UI mockups, translating them directly into precise React components using proper state management, React hooks, and Atomic Design architecture.',
     aboutProfileHighlights: [
-      { text: 'React, TypeScript, Tailwind CSS — building production-grade web apps', color: 'teal' },
-      { text: 'Translating Figma & visual design tokens into clean Atomic Design components', color: 'blue' },
-      { text: 'Google Gen AI SDK & API integrations, Vite environment setup, Git version control', color: 'emerald' },
+      { text: 'React, TypeScript, Tailwind CSS — building production-grade web apps.', color: 'teal' },
+      { text: 'Interpreting design assets and mockups to build clean, modular Atomic Design components.', color: 'blue' },
+      { text: 'Google Gen AI SDK & API integrations, Vite environment setup, Git version control.', color: 'emerald' },
     ],
     contactTagline:
       'Open to Front-End React Developer roles, engineering collaborations, and technical consulting. Let\'s build something great together.',
@@ -260,6 +261,7 @@ export const portfolioConfigs: Record<ViewMode, PortfolioConfig> = {
  * Returns the skill categories visible for a given view mode.
  */
 export function getFilteredSkillCategories(mode: ViewMode): SkillCategory[] {
+  if (mode === 'dev') return devSkillCategories;
   const { skillCategoryNames } = portfolioConfigs[mode];
   return skillCategories.filter((cat) => skillCategoryNames.includes(cat.category));
 }

@@ -1,8 +1,10 @@
 import { Briefcase, Calendar, Building2, CheckCircle2, Shield, Palette, Layers, Terminal, Sparkles } from 'lucide-react';
 import { workExperiences } from '../data';
 import { useParallax } from '../hooks/useParallax';
+import { useViewMode } from '../context/RouteContext';
 
 export function Experience() {
+  const mode = useViewMode();
   const parallaxOffset = useParallax(0.08);
 
   return (
@@ -60,7 +62,7 @@ export function Experience() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5 text-teal-900 font-bold font-display text-xl">
                     <Sparkles className="w-6 h-6 text-teal-600" />
-                    <span>Design & Visual Systems</span>
+                    <span>{mode === 'dev' ? 'Visual Asset Management & Layouts' : 'Design & Visual Systems'}</span>
                   </div>
                   <span className="hidden sm:inline-block px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-xs font-semibold">
                     7+ Years
@@ -87,12 +89,25 @@ export function Experience() {
                   <span>Technical & IT Operations</span>
                 </div>
                 <ul className="space-y-3">
-                  {exp.itResponsibilities.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2 text-zinc-600 text-xs leading-relaxed">
-                      <Shield className="w-3.5 h-3.5 text-blue-500 shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
+                  {exp.itResponsibilities.map((item, i) => {
+                    const parts = item.split(': ');
+                    const hasTitle = parts.length > 1;
+                    return (
+                      <li key={i} className="flex items-start gap-2 text-zinc-600 text-xs leading-relaxed">
+                        <Shield className="w-3.5 h-3.5 text-blue-500 shrink-0 mt-0.5" />
+                        <span>
+                          {hasTitle ? (
+                            <>
+                              <strong className="font-semibold text-zinc-900">{parts[0]}: </strong>
+                              {parts.slice(1).join(': ')}
+                            </>
+                          ) : (
+                            item
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
 
