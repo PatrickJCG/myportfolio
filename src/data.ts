@@ -31,6 +31,20 @@ import taichiWebsiteMockupImg from './assets/images/taichi_website_mockup.png';
 import petwellExactBrandSheetImg from './assets/images/petwell_exact_brand_sheet.png';
 import boothExactMockupImg from './assets/images/booth_exact_mockup.png';
 
+// New Outputs Imports
+import betaineBrochureImg from './assets/images/New outputs/betaine brochure.jfif';
+import bottleImg from './assets/images/New outputs/bottle.jfif';
+import brochureBifoldImg from './assets/images/New outputs/brochure bifold.jfif';
+import brochureCspImg from './assets/images/New outputs/brochure csp.jfif';
+import brochureSphemixImg from './assets/images/New outputs/brochure sphemix.jfif';
+import calendarCoverImg from './assets/images/New outputs/calendar cover.jfif';
+import callingCard2Img from './assets/images/New outputs/calling card 2.jfif';
+import callingCardImg from './assets/images/New outputs/calling card.jfif';
+import callingCard1Img from './assets/images/New outputs/calling card1.jfif';
+import magazinePageImg from './assets/images/New outputs/magazine page.jfif';
+import sackPackagingImg from './assets/images/New outputs/sack packaging.jfif';
+import tarpImg from './assets/images/New outputs/tarp.jfif';
+
 export const personalInfo: PersonalInfo = {
   name: "Patrick John Galang",
   titles: ["Design Technologist", "Digital & Web Designer", "React Developer", "IT Administrator"],
@@ -297,6 +311,7 @@ export const projects: Project[] = [
     id: 'clarkbase',
     title: 'Clarkbase Construction Dev\'t Inc. (CCDI)',
     categoryKey: 'branding',
+    deliverableType: 'brand-identity',
     categoryLabel: 'Brand Identity & Visual System',
     badge: 'Brand Identity',
     description: 'Designed the complete visual identity for Clarkbase Construction Dev\'t Inc. (CCDI), featuring an architectural roof emblem with yellow CCDI pillars & navy banner, letterhead stationery, employee ID cards, and leather box business cards mockup.',
@@ -313,6 +328,7 @@ export const projects: Project[] = [
     id: 'petwell',
     title: 'Petwell Animal Clinic',
     categoryKey: 'branding',
+    deliverableType: 'brand-identity',
     categoryLabel: 'Brand Identity & Marketing',
     badge: 'Brand Identity',
     description: 'Designed the brand identity and marketing collateral for Petwell Animal Clinic, featuring a pet paw silhouette emblem with dog & cat silhouettes, Facebook opening banner, veterinary staff ID cards, and business cards.',
@@ -329,6 +345,7 @@ export const projects: Project[] = [
     id: 'animalmd-vet-center',
     title: 'ANIMALMD VET. CENTER',
     categoryKey: 'branding',
+    deliverableType: 'brand-identity',
     categoryLabel: 'Brand Identity & Visual System',
     badge: 'Brand Identity',
     description: 'Designed the complete visual identity for AnimalMD Vet. Center, incorporating a trustworthy, secure, and professional brand personality. Features vertical & horizontal logo lockups, stethoscope silhouette icon, outdoor signage, letterhead, and business cards.',
@@ -345,6 +362,7 @@ export const projects: Project[] = [
     id: 'adrian-auto-solutions',
     title: 'ADRIAN AUTO SOLUTIONS',
     categoryKey: 'branding',
+    deliverableType: 'brand-identity',
     categoryLabel: 'Brand Identity & Visual System',
     badge: 'Brand Identity',
     description: 'Designed the complete brand identity and visual system for Adrian Auto Solutions, featuring custom metallic wrench & gear emblem, chrome gradient typography, outdoor hanging store signage mockup, letterhead stationery, and business cards.',
@@ -361,6 +379,7 @@ export const projects: Project[] = [
     id: 'agpro',
     title: 'AGPRO AGRIVET SUPPLY Logo Design',
     categoryKey: 'branding',
+    deliverableType: 'brand-identity',
     categoryLabel: 'Logo Design & Brand Identity',
     badge: 'Logo Design',
     description: 'Designed the official vector logo mark and brand identity for AGPRO Agrivet Supply, featuring a vibrant leaf sprout and sun-hand crescent emblem with bold yellow & green typography.',
@@ -463,6 +482,198 @@ export const projects: Project[] = [
     imageUrl: boothExactMockupImg,
     span: 'col-span-1 md:col-span-2',
     tags: ['Blender 3D', 'Spatial Design', 'Trade Show Booth', 'Exhibition Design']
+  },
+  {
+    id: 'sunpro-bifold-brochure',
+    title: 'SunPro Broad Spectrum Protease Bi-Fold Brochure',
+    categoryKey: 'branding',
+    categoryLabel: 'Brand Identity & Print Layout',
+    badge: 'Bi-Fold Brochure',
+    description: 'Multi-page bi-fold corporate sales brochure designed for SunPro enzyme feed additives (SunHY / Tai Chi Newtech), featuring weight gain & growth rate research charts, protein digestibility trial graphs, and global market reach map.',
+    highlights: [
+      'Designed corporate product sales brochure for SunPro broad spectrum protease enzyme',
+      'Visualized research trial data & growth rate charts (Tilapia, Broiler, Swine)',
+      'Formatted international certification badges and global export map'
+    ],
+    imageUrl: brochureBifoldImg,
+    span: 'col-span-1 md:col-span-2',
+    tags: ['Bi-Fold Brochure', 'Data Visualization', 'Sales Collateral', 'Print Layout']
+  },
+  {
+    id: 'taichi-betaine-hcl-flyer',
+    title: 'Tai Chi Betaine HCL Technical Product Flyer',
+    categoryKey: 'branding',
+    categoryLabel: 'Brand Identity & Print Layout',
+    badge: 'Product Sheet',
+    description: 'Technical product flyer and specification brochure designed for Tai Chi Betaine HCL (>98% content), highlighting osmotic pressure protection, meat drip loss prevention, swine/poultry dosage guidelines, and FDA/HACCP/GMP+ quality certifications.',
+    highlights: [
+      'Designed technical product flyer for Betaine HCL (>98% purity grade)',
+      'Structured species-specific dosage recommendations for Poultry, Aqua & Swine',
+      'Created water splash & livestock composite graphics with clean ISO/HACCP badges'
+    ],
+    imageUrl: betaineBrochureImg,
+    span: 'col-span-1 md:col-span-2',
+    tags: ['Product Sheet', 'Print Layout', 'B2B Marketing', 'Agricultural Additives']
+  },
+  {
+    id: 'taichi-csp-brochure',
+    title: 'Copper Sulfate Pentahydrate (CSP) Technical Spec Brochure',
+    categoryKey: 'branding',
+    categoryLabel: 'Brand Identity & Print Layout',
+    badge: 'Spec Sheet',
+    description: 'Technical product brochure for Tai Chi Copper Sulfate Pentahydrate (>=25% Cu), featuring chemical specifications, swine/poultry/aqua usage charts, and international ISO / HACCP / FAMI-QS quality assurance certifications.',
+    highlights: [
+      'Formatted technical spec sheet detailing Cu element breakdown (>=25.0%)',
+      'Designed species dosage guide and storage requirement layout',
+      'Integrated international quality assurance certification seals'
+    ],
+    imageUrl: brochureCspImg,
+    span: 'col-span-1 md:col-span-2',
+    tags: ['Product Brochure', 'Technical Spec Sheet', 'Quality Certification', 'Print Layout']
+  },
+  {
+    id: 'sphemix-mineral-blends-flyer',
+    title: 'SPHEMIX P & S Inorganic Mineral Blends Spec Sheet',
+    categoryKey: 'branding',
+    categoryLabel: 'Brand Identity & Print Layout',
+    badge: 'Product Spec Sheet',
+    description: 'Dual-side corporate product brochure for SPHEMIX P (Poultry) and SPHEMIX S (Swine) inorganic mineral blends, detailing copper/iron/zinc/manganese mineral content, dosage instructions, and Clark Freeport office contact details.',
+    highlights: [
+      'Designed dual product specification layouts for SPHEMIX Poultry & Swine lines',
+      'Structured key inorganic mineral content tables (Cu, Fe, Zn, Mn)',
+      'Created clean B2B layout with Clark Freeport Zone corporate header'
+    ],
+    imageUrl: brochureSphemixImg,
+    span: 'col-span-1 md:col-span-2',
+    tags: ['Product Flyer', 'Agricultural Product', 'Technical Spec Sheet', 'Branding']
+  },
+  {
+    id: 'taichi-balance-of-nature-ad',
+    title: 'Tai Chi "Balance of Nature" Print Magazine Advertisement',
+    categoryKey: 'branding',
+    categoryLabel: 'Brand Identity & Print Advertising',
+    badge: 'Magazine Ad',
+    description: 'Full-page magazine print advertisement design featuring Tai Chi Newtech corporate slogan "Together We Can Nourish Tomorrow and Sustain Today", futuristic balance scale visual graphics, glass sphere icons, and emerald gradient background.',
+    highlights: [
+      'Created full-page commercial magazine ad for industrial feed additive publications',
+      'Designed 3D balance scale concept symbolizing environmental and agricultural harmony',
+      'Emphasized brand identity tagline: "Together We Can Nourish Tomorrow and Sustain Today"'
+    ],
+    imageUrl: magazinePageImg,
+    span: 'col-span-1 md:col-span-2',
+    tags: ['Magazine Ad', 'Print Advertising', 'Brand Slogan', 'Editorial Layout']
+  },
+  {
+    id: 'taichi-rollup-standee-tarp',
+    title: 'Tai Chi Corporate Exhibition Roll-Up Standee Banner',
+    categoryKey: 'branding',
+    categoryLabel: 'Brand Identity & Spatial Design',
+    badge: 'Roll-Up Banner',
+    description: '7-foot corporate exhibition roll-up banner stand display for Tai Chi Newtech, featuring global reach world map, full feed additive product catalog hierarchy (Antimicrobial Peptides, Enzymes, Organic Minerals), product bag lineup, and trade show graphics.',
+    highlights: [
+      'Designed large-format 7ft roll-up exhibition banner for international trade expos',
+      'Organized comprehensive product breakdown across Functional, Nutritional & Commodity feed lines',
+      'Structured global distribution map and FDA/FAMI-QS quality badges'
+    ],
+    imageUrl: tarpImg,
+    span: 'col-span-1 md:col-span-2',
+    tags: ['Roll-Up Banner', 'Exhibition Graphic', 'Trade Show Banner', 'Product Lineup']
+  },
+  {
+    id: 'taichi-2025-calendar',
+    title: 'Tai Chi Newtech 2025 Corporate Desk Calendar',
+    categoryKey: 'branding',
+    categoryLabel: 'Brand Identity & Print Collateral',
+    badge: 'Corporate Calendar',
+    description: 'Corporate spiral-bound desktop calendar cover design for Tai Chi Newtech Inc. 2025, featuring the "Balance of Nature" research concept, grain hand icon, DNA double helix motif, and Clark Freeport company contact header.',
+    highlights: [
+      'Designed corporate executive calendar cover for 2025 client giveaways',
+      'Integrated DNA helix and grain sprout composite graphics',
+      'Maintained strict corporate brand guidelines across print media'
+    ],
+    imageUrl: calendarCoverImg,
+    span: 'col-span-1 md:col-span-2',
+    tags: ['Corporate Calendar', 'Print Collateral', 'Desk Accessory', 'Brand Identity']
+  },
+  {
+    id: 'taichi-executive-business-card',
+    title: 'Tai Chi Newtech Senior Executive Business Card',
+    categoryKey: 'branding',
+    categoryLabel: 'Brand Identity & Visual System',
+    badge: 'Business Card',
+    description: 'Modern corporate executive business card design mockup featuring Tai Chi Newtech vector logo emblem, custom QR code link to company website, cyan wave graphic accent, and clean typographic layout on premium paper stock.',
+    highlights: [
+      'Designed front & back executive business card layout with custom QR code integration',
+      'Implemented brand color palette (cyan & dark slate) with modern geometric borders',
+      'Prepared print-ready vector files with bleed and margin specifications'
+    ],
+    imageUrl: callingCard2Img,
+    span: 'col-span-1',
+    tags: ['Business Card', 'QR Code Integration', 'Corporate Stationery', 'Logo Lockup']
+  },
+  {
+    id: 'ccdi-executive-business-card',
+    title: 'Clarkbase Construction (CCDI) Executive Business Card',
+    categoryKey: 'branding',
+    categoryLabel: 'Brand Identity & Visual System',
+    badge: 'Business Card',
+    description: 'Corporate executive business card mockup for Clarkbase Construction Dev\'t Inc., featuring the CCDI architectural roof pillar logo, dark navy & gold color scheme, contact QR code, and structured sales rep layout on heavy matte cardstock.',
+    highlights: [
+      'Designed double-sided business card with CCDI architectural roof pillar logo mark',
+      'Integrated digital vCard / website QR code on reverse face',
+      'Applied gold & navy color scheme for heavy civil engineering brand identity'
+    ],
+    imageUrl: callingCardImg,
+    span: 'col-span-1',
+    tags: ['Business Card', 'CCDI Branding', 'Stationery Mockup', 'QR Code Integration']
+  },
+  {
+    id: 'newtech-taichi-dual-business-card',
+    title: 'Newtech Industrial & Tai Chi Dual Logo Business Card',
+    categoryKey: 'branding',
+    categoryLabel: 'Brand Identity & Visual System',
+    badge: 'Business Card',
+    description: 'Bilingual joint venture business card mockup for Newtech Industrial Solution Co., Ltd. (Thailand) & Tai Chi Newtech Inc., featuring dual vector emblem lockups, angular blue accent bar, and dual English/Thai address typography.',
+    highlights: [
+      'Designed joint venture corporate business card featuring dual logo lockups',
+      'Structured bilingual address typography (Thai & English) for international office handoff',
+      'Crafted minimalist layout with high contrast blue structural rule'
+    ],
+    imageUrl: callingCard1Img,
+    span: 'col-span-1',
+    tags: ['Business Card', 'Dual Logo Lockup', 'Bilingual Layout', 'Corporate Stationery']
+  },
+  {
+    id: 'biotric-l-bottle-mockup',
+    title: 'Biotric-L Liquid Acidifier Container Mockup',
+    categoryKey: '3d-print',
+    categoryLabel: '3D Product Design & Packaging',
+    badge: '3D Product Mockup',
+    description: '3D studio product mockup and container label layout for Biotric-L Liquid Acidifier (Tai Chi Newtech), featuring clean industrial product typography, technical dosage specifications, and liquid feed additive container modeling.',
+    highlights: [
+      'Created 3D studio product render for liquid feed additive HDPE bottle container',
+      'Designed product label architecture with active ingredient breakdown and safety warnings',
+      'Rendered soft shadows and realistic lighting on stone podium pedestal'
+    ],
+    imageUrl: bottleImg,
+    span: 'col-span-1 md:col-span-2',
+    tags: ['3D Product Render', 'Container Label', 'Packaging Design', 'Industrial Branding']
+  },
+  {
+    id: 'everwell-sack-packaging-mockup',
+    title: 'Everwell Life Science Commercial Feed Sack Packaging',
+    categoryKey: '3d-print',
+    categoryLabel: '3D Product Design & Packaging',
+    badge: '3D Packaging Mockup',
+    description: '3D product mockup and industrial bag packaging design for Everwell Life Science Co., Ltd., featuring clean wave emblem branding, teal accent base, window area, and heavy-duty agricultural feed bag structure.',
+    highlights: [
+      'Modeled 3D industrial paper/woven bag packaging for agricultural feed products',
+      'Designed wave vector logo emblem and structured graphic grid layout',
+      'Created realistic studio rendering with custom shadow mapping'
+    ],
+    imageUrl: sackPackagingImg,
+    span: 'col-span-1 md:col-span-2',
+    tags: ['Packaging Design', 'Industrial Sack', '3D Packaging Render', 'Brand System']
   },
 ];
 

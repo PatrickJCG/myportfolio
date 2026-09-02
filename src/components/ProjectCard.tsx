@@ -14,31 +14,31 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
       className="group relative overflow-hidden bg-white border border-zinc-200/80 shadow-xs hover:shadow-xl rounded-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between cursor-pointer h-full"
     >
       <div>
-        {/* Compact Image Banner with Blurred Image Fill Background */}
-        <div className="aspect-[16/10] w-full overflow-hidden bg-zinc-950 relative group/img">
-          {/* Zoomed & Blurred Background Image */}
+        {/* Compact Image Banner with Enlarged Blurred Mockup Background */}
+        <div className="aspect-[16/10] w-full overflow-hidden bg-zinc-100 relative group/img border-b border-zinc-100">
+          {/* Enlarged & Blurred Background Image */}
           <img 
             src={project.imageUrl} 
             alt="" 
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover scale-150 blur-xl opacity-60 brightness-90 select-none pointer-events-none"
+            className="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-90 select-none pointer-events-none"
           />
           {/* Main Image */}
           <img 
             src={project.imageUrl} 
             alt={project.title} 
-            className="w-full h-full object-contain relative z-10 transition-transform duration-500 group-hover:scale-105 p-2"
+            className="w-full h-full object-contain relative z-10 transition-transform duration-500 group-hover:scale-105 p-2 drop-shadow-sm"
             loading="lazy"
           />
-          <div className="absolute inset-0 z-20 bg-zinc-950/25 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/90 backdrop-blur-md text-zinc-900 rounded-full text-[11px] font-semibold shadow-md transform translate-y-1 group-hover/img:translate-y-0 transition-transform">
+          <div className="absolute inset-0 z-20 bg-black/20 backdrop-blur-[1px] opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/95 backdrop-blur-md text-zinc-900 rounded-full text-[11px] font-semibold shadow-md transform translate-y-1 group-hover/img:translate-y-0 transition-transform">
               <Maximize2 className="w-3 h-3 text-teal-600" />
               Quick View
             </span>
           </div>
 
           {project.badge && (
-            <span className="absolute top-2.5 right-2.5 z-20 px-2.5 py-0.5 bg-zinc-900/85 backdrop-blur-md text-white rounded-full text-[10px] font-semibold tracking-wide shadow-xs">
+            <span className="absolute top-2.5 right-2.5 z-20 px-2.5 py-0.5 bg-zinc-900/80 backdrop-blur-md text-white rounded-full text-[10px] font-semibold tracking-wide shadow-xs">
               {project.badge}
             </span>
           )}

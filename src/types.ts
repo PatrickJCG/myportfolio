@@ -52,6 +52,7 @@ export interface Project {
   id: string;
   title: string;
   categoryKey: ProjectCategoryKey;
+  deliverableType?: DeliverableTypeKey;
   categoryLabel: string;
   description: string;
   highlights?: string[];

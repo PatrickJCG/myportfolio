@@ -42,21 +42,21 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <X className="w-5 h-5" />
         </button>
 
-        {/* Image Preview Container with Zoomed & Blurred Image Background */}
-        <div className="md:w-1/2 bg-zinc-950 flex items-center justify-center relative min-h-[300px] md:min-h-[450px] overflow-hidden">
-          {/* Zoomed & Blurred Background Image Layer */}
+        {/* Image Preview Container with Enlarged Blurred Mockup Background */}
+        <div className="md:w-1/2 flex items-center justify-center relative min-h-[300px] md:min-h-[450px] overflow-hidden border-r border-zinc-200/60 bg-zinc-100">
+          {/* Enlarged & Blurred Background Image */}
           <img 
             src={project.imageUrl} 
             alt="" 
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover scale-150 blur-2xl opacity-60 brightness-75 select-none pointer-events-none"
+            className="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-90 select-none pointer-events-none"
           />
 
           {/* Sharp Foreground Image */}
           <img 
             src={project.imageUrl} 
             alt={project.title} 
-            className="w-full h-full object-contain p-4 md:p-6 max-h-[70vh] relative z-10 drop-shadow-2xl"
+            className="w-full h-full object-contain p-4 md:p-6 max-h-[70vh] relative z-10 drop-shadow-xl"
           />
           {project.badge && (
             <span className="absolute top-4 left-4 z-20 px-3.5 py-1 bg-blue-600 text-white rounded-full text-xs font-semibold shadow-md">
