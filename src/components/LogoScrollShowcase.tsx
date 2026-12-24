@@ -9,7 +9,7 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Palette } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { LogoSubCategory, Project } from '../types';
 import { ShowcaseCategoryMeta } from '../data';
 
@@ -221,7 +221,7 @@ function OppositeLogoRail({
               >
                 {/* Top Full-Color Panel */}
                 <div className="relative h-[68px] sm:h-[78px] w-full bg-[#F2F5F3] px-4 py-2 flex items-center justify-center">
-                  <span className="absolute top-1.5 right-1.5 font-mono text-[8px] uppercase tracking-widest px-1 py-0.5 bg-white border border-[#CBD3CF] text-[#3A4842]">
+                  <span className="absolute top-1.5 right-1.5 font-mono text-[8px] uppercase tracking-widest px-1 py-0.5 bg-white/90 text-[#3A4842]">
                     Color
                   </span>
                   <img
@@ -236,7 +236,7 @@ function OppositeLogoRail({
                 {/* Middle Monochrome Split (All-White & All-Black) */}
                 <div className="grid grid-cols-2 border-t border-[#222B27]">
                   <div className="relative h-[50px] sm:h-[58px] bg-[#090B0A] p-2 sm:p-2.5 flex items-center justify-center border-r border-[#222B27]">
-                    <span className="absolute top-1 left-1 font-mono text-[7px] uppercase tracking-widest px-1 py-0.5 bg-[#0F1311] border border-[#222B27] text-[#94A09B] leading-none">
+                    <span className="absolute top-1 left-1 font-mono text-[7px] uppercase tracking-widest px-1 py-0.5 bg-[#0F1311]/90 text-[#94A09B] leading-none">
                       White
                     </span>
                     <img
@@ -249,7 +249,7 @@ function OppositeLogoRail({
                   </div>
 
                   <div className="relative h-[50px] sm:h-[58px] bg-[#F2F5F3] p-2 sm:p-2.5 flex items-center justify-center">
-                    <span className="absolute top-1 left-1 font-mono text-[7px] uppercase tracking-widest px-1 py-0.5 bg-white border border-[#CBD3CF] text-[#3A4842] leading-none">
+                    <span className="absolute top-1 left-1 font-mono text-[7px] uppercase tracking-widest px-1 py-0.5 bg-white/90 text-[#3A4842] leading-none">
                       Black
                     </span>
                     <img
@@ -361,26 +361,21 @@ export function LogoScrollShowcase({
         {/* Pinned Category Section Header */}
         {categoryMeta && (
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 pb-1">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2.5">
-                <span className="font-mono text-[11px] font-medium text-[#94A09B] tracking-widest">
+            <div className="space-y-1">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-[#5E6B65] tabular-nums">
                   {categoryMeta.index}
                 </span>
-                <span className="h-px w-5 bg-[#3A4842]" />
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none bg-[#0B291E] border border-[#1D6B4C] font-mono text-[10px] uppercase tracking-wider text-[#34D399]">
-                  <Palette className="w-3 h-3" />
-                  {categoryMeta.viewerLabel}
-                </span>
+                <h3 className="font-display text-lg sm:text-xl md:text-2xl text-[#F2F5F3] leading-tight">
+                  {categoryMeta.label}
+                </h3>
               </div>
-              <h3 className="font-display text-lg sm:text-xl md:text-2xl text-[#F2F5F3] leading-tight">
-                {categoryMeta.label}
-              </h3>
               <p className="text-xs text-[#94A09B] max-w-2xl leading-relaxed">
                 {categoryMeta.description}
               </p>
             </div>
 
-            <span className="self-start sm:self-auto shrink-0 px-3 py-1 rounded-none bg-[#0F1311] border border-[#222B27] font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#94A09B]">
+            <span className="self-start sm:self-auto shrink-0 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#5E6B65]">
               2 Groups / {logos.length} Logos
             </span>
           </div>

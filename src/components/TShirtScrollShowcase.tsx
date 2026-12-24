@@ -86,7 +86,7 @@ export function TShirtScrollShowcase({
             {/* Top HUD */}
             <div className="flex items-center justify-between gap-2 z-10">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="shrink-0 font-mono text-[10px] font-medium text-[#34D399] px-2 py-1 rounded-none bg-[#0B291E] border border-[#1D6B4C]">
+                <span className="shrink-0 font-mono text-[10px] font-medium text-[#F2F5F3]">
                   {String(activeChapterIdx + 1).padStart(2, '0')} / {String(collections.length).padStart(2, '0')}
                 </span>
                 <span className="font-mono text-[11px] text-[#F2F5F3] truncate uppercase tracking-wide">
@@ -117,10 +117,6 @@ export function TShirtScrollShowcase({
                 cameraPreset={cameraPreset}
                 cameraTrigger={cameraTrigger}
               />
-
-              <span className="absolute top-2.5 left-2.5 pointer-events-none font-mono text-[9px] uppercase tracking-widest text-[#94A09B] px-2 py-0.5 rounded-none bg-[#0F1311] border border-[#222B27]">
-                WebGL 3D
-              </span>
             </div>
 
             {/* Bottom Controls: Sharp Camera Angles + Flat Progress */}
@@ -189,31 +185,20 @@ export function TShirtScrollShowcase({
                     : 'bg-[#0D110F] border-[#222B27] opacity-70 hover:opacity-100 hover:border-[#3A4842]'
                 }`}
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#94A09B] inline-flex items-center gap-2">
-                      <span
-                        className={`w-2 h-2 rounded-none ${
-                          isActive ? 'bg-emerald-500' : 'bg-[#2A3530]'
-                        }`}
-                      />
-                      Collection {String(chIdx + 1).padStart(2, '0')}
-                    </span>
+                <div className="space-y-2.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-display text-lg sm:text-xl text-[#F2F5F3] leading-snug">
+                      {collection.title}
+                    </h3>
 
                     <span
-                      className={`px-2 py-0.5 rounded-none font-mono text-[10px] uppercase tracking-wider ${
-                        isActive
-                          ? 'bg-[#0B291E] border border-[#1D6B4C] text-[#34D399]'
-                          : 'bg-[#151B18] border border-[#222B27] text-[#94A09B]'
+                      className={`shrink-0 font-mono text-[10px] uppercase tracking-wider ${
+                        isActive ? 'text-[#F2F5F3]' : 'text-[#94A09B]'
                       }`}
                     >
                       {designs.length} Designs
                     </span>
                   </div>
-
-                  <h3 className="font-display text-lg sm:text-xl text-[#F2F5F3] leading-snug">
-                    {collection.title}
-                  </h3>
 
                   <p className="text-xs sm:text-sm text-[#94A09B] leading-relaxed">
                     {collection.description}

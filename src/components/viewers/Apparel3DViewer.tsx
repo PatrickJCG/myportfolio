@@ -233,7 +233,7 @@ export function Apparel3DViewer({ project, initialDesignId }: Apparel3DViewerPro
           <div className="min-w-0">
             <div className="font-display text-xs text-[#F2F5F3] truncate">
               {activeDesign.title}
-              <span className="ml-2 px-1.5 py-0.5 bg-[#0B291E] border border-[#1D6B4C] font-mono text-[9px] text-[#34D399]">
+              <span className="ml-2 font-mono text-[9px] text-[#F2F5F3]/80">
                 {activeIdx + 1}/{designs.length}
               </span>
             </div>

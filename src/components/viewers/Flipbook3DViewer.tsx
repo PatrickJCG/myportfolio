@@ -369,7 +369,7 @@ function MultiPageFlipbook3D({
                 {/* Center spine gutter crease */}
                 <div className="absolute inset-y-0 left-0 w-6 pointer-events-none bg-gradient-to-r from-black/25 via-black/5 to-transparent" />
                 {spreadIdx === 0 && !flip && (
-                  <span className="absolute bottom-3 right-3 px-2 py-1 rounded-none bg-[#0B291E] border border-[#1D6B4C] font-mono text-[9px] uppercase tracking-wider text-[#34D399]">
+                  <span className="absolute bottom-3 right-3 px-2 py-1 rounded-none bg-[#090B0A] font-mono text-[9px] uppercase tracking-wider text-[#F2F5F3]">
                     Click to open →
                   </span>
                 )}

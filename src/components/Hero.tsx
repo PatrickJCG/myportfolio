@@ -94,12 +94,10 @@ export function Hero({ onSelectProject }: HeroProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         {/* LEFT (7 cols): Flat monochrome typography + single emerald highlight badge */}
         <div className="lg:col-span-7 space-y-7">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-none bg-[#0B291E] border border-[#1D6B4C] font-mono text-[11px] font-medium text-[#34D399] uppercase tracking-wider">
-              <span className="w-1.5 h-1.5 bg-[#34D399] rounded-none" />
-              {hero.eyebrow}
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#94A09B] uppercase tracking-wider">
+          <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] uppercase tracking-wider text-[#94A09B]">
+            <span className="text-[#34D399]">{hero.eyebrow}</span>
+            <span className="text-[#5E6B65]">·</span>
+            <span className="inline-flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-[#5E6B65]" />
               Pampanga, PH
             </span>
@@ -221,7 +219,7 @@ export function Hero({ onSelectProject }: HeroProps) {
                           alt={devVisualBuilds[0].title}
                           className="w-full h-full object-cover"
                         />
-                        <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-none bg-[#0B291E] border border-[#1D6B4C] font-mono text-[10px] text-[#34D399]">
+                        <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 font-mono text-[10px] text-[#F2F5F3]">
                           <Code2 className="w-3 h-3" />
                           React Build
                         </span>
@@ -256,7 +254,7 @@ export function Hero({ onSelectProject }: HeroProps) {
                       className="hidden sm:block absolute right-0 top-4 w-[62%] aspect-[4/3] rounded-none overflow-hidden bg-[#0F1311] border border-[#222B27] hover:border-[#3A4842] group text-left cursor-pointer"
                     >
                       <PreviewMedia project={third} />
-                      <span className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded-none bg-[#0B291E] border border-[#1D6B4C] font-mono text-[9px] text-[#34D399]">
+                      <span className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded-none bg-[#090B0A]/80 font-mono text-[9px] text-[#F2F5F3]">
                         {third.badge || third.viewerBadge}
                       </span>
                     </motion.button>
@@ -280,7 +278,7 @@ export function Hero({ onSelectProject }: HeroProps) {
                         <span className="font-display text-[10px] text-[#F2F5F3] truncate">
                           {second.title}
                         </span>
-                        <span className="px-1.5 py-0.5 bg-[#0B291E] border border-[#1D6B4C] font-mono text-[9px] text-[#34D399] shrink-0">
+                        <span className="font-mono text-[9px] text-[#F2F5F3] shrink-0">
                           {second.badge || '3D'}
                         </span>
                       </div>
@@ -302,7 +300,7 @@ export function Hero({ onSelectProject }: HeroProps) {
                     >
                       <div className="aspect-[16/10] w-full overflow-hidden bg-[#090B0A] relative border-b border-[#222B27]">
                         <PreviewMedia project={lead} />
-                        <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-none bg-[#0B291E] border border-[#1D6B4C] font-mono text-[10px] text-[#34D399]">
+                        <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 font-mono text-[10px] text-[#F2F5F3]">
                           <Layers className="w-3 h-3" />
                           {lead.viewerBadge}
                         </span>
@@ -326,10 +324,6 @@ export function Hero({ onSelectProject }: HeroProps) {
               )}
             </motion.div>
           </div>
-
-          <p className="text-center font-mono text-[10px] text-[#5E6B65] mt-1 tracking-wide uppercase">
-            Hover deck to tilt · Click any card to inspect
-          </p>
         </div>
       </div>
     </section>

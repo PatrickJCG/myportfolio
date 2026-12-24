@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, ExternalLink, Github, CheckCircle2, Tag, Layers } from 'lucide-react';
+import { X, ExternalLink, Github, Tag, Layers } from 'lucide-react';
 import { Project } from '../types';
 import { Flipbook3DViewer } from './viewers/Flipbook3DViewer';
 import { TactileCard3DViewer } from './viewers/TactileCard3DViewer';
@@ -91,7 +91,7 @@ export function ProjectModal({ project, initialDesignId, onClose }: ProjectModal
                       {project.categoryLabel}
                     </span>
                     {project.badge && (
-                      <span className="px-2 py-0.5 rounded-none bg-[#0B291E] border border-[#1D6B4C] font-mono text-[10px] text-[#34D399]">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#F2F5F3]">
                         {project.badge}
                       </span>
                     )}
@@ -117,7 +117,7 @@ export function ProjectModal({ project, initialDesignId, onClose }: ProjectModal
                           key={idx}
                           className="flex items-start gap-2.5 text-[#D0D8D4] text-xs sm:text-[13px] leading-relaxed"
                         >
-                          <CheckCircle2 className="w-4 h-4 text-[#94A09B] shrink-0 mt-0.5" />
+                          <span className="text-[#5E6B65] font-mono shrink-0">—</span>
                           <span>{highlight}</span>
                         </li>
                       ))}
@@ -132,11 +132,11 @@ export function ProjectModal({ project, initialDesignId, onClose }: ProjectModal
                     <Tag className="w-3.5 h-3.5 text-[#94A09B]" />
                     Tools & Stack
                   </h4>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-x-3 gap-y-1">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-1 rounded-none bg-[#151B18] border border-[#222B27] font-mono text-[11px] text-[#94A09B]"
+                        className="font-mono text-[11px] text-[#F2F5F3]/85"
                       >
                         {tag}
                       </span>

@@ -187,31 +187,20 @@ export function BrochureFlipbookShowcase({
                     : 'bg-[#0D110F] border-[#222B27] opacity-70 hover:opacity-100 hover:border-[#3A4842]'
                 }`}
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#94A09B] inline-flex items-center gap-2">
-                      <span
-                        className={`w-2 h-2 rounded-none ${
-                          isActive ? 'bg-emerald-500' : 'bg-[#2A3530]'
-                        }`}
-                      />
-                      Group {String(chIdx + 1).padStart(2, '0')}
-                    </span>
+                <div className="space-y-2.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-display text-lg sm:text-xl text-[#F2F5F3] leading-snug">
+                      {chapter.title}
+                    </h3>
 
                     <span
-                      className={`px-2 py-0.5 rounded-none font-mono text-[10px] uppercase tracking-wider ${
-                        isActive
-                          ? 'bg-[#0B291E] border border-[#1D6B4C] text-[#34D399]'
-                          : 'bg-[#151B18] border border-[#222B27] text-[#94A09B]'
+                      className={`shrink-0 font-mono text-[10px] uppercase tracking-wider ${
+                        isActive ? 'text-[#F2F5F3]' : 'text-[#94A09B]'
                       }`}
                     >
                       {chapter.items.length} {chapter.items.length === 1 ? 'Item' : 'Items'}
                     </span>
                   </div>
-
-                  <h3 className="font-display text-lg sm:text-xl text-[#F2F5F3] leading-snug">
-                    {chapter.title}
-                  </h3>
 
                   <p className="text-xs sm:text-sm text-[#94A09B] leading-relaxed">
                     {chapter.description}
@@ -250,7 +239,7 @@ export function BrochureFlipbookShowcase({
                                 className={`absolute bottom-1 right-1 px-1 py-0.5 font-mono text-[8px] leading-none ${
                                   isItemSelected
                                     ? 'bg-emerald-500 text-[#04110B] font-medium'
-                                    : 'bg-[#090B0A] border border-[#222B27] text-[#94A09B]'
+                                    : 'bg-[#090B0A] text-[#94A09B]'
                                 }`}
                               >
                                 {item.badge.replace(' Pages', 'P').replace(' Page', 'P')}

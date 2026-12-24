@@ -29,19 +29,16 @@ export function Contact() {
       className="py-20 md:py-24 px-6 md:px-10 max-w-7xl mx-auto border-t border-[#222B27]"
     >
       <CalmFadeIn>
-        <div className="rounded-none bg-[#0F1311] border border-[#222B27] p-8 sm:p-12 flex flex-col lg:flex-row justify-between items-start lg:items-end gap-10">
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-10 pb-12 border-b border-[#222B27]">
           <div className="space-y-5 max-w-xl">
-            <span className="inline-block px-2.5 py-1 rounded-none bg-[#0B291E] border border-[#1D6B4C] font-mono text-[10px] uppercase tracking-widest text-[#34D399]">
-              Let's Connect
-            </span>
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-[#F2F5F3] leading-[1.15]">
-              Build something sharp & purposeful.
+              Get in touch
             </h2>
             <p className="text-sm sm:text-base text-[#94A09B] leading-relaxed">
               {config.contactTagline}
             </p>
 
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-1">
               <div className="inline-flex items-center gap-2 font-mono text-xs text-[#D0D8D4]">
                 <Mail className="w-4 h-4 text-[#94A09B] shrink-0" />
                 <a

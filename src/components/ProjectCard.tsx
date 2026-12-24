@@ -79,12 +79,12 @@ export function ProjectCard({ project, index = 0, onSelect }: ProjectCardProps) 
             )}
 
             {project.badge && (project.viewerType === 'apparel-3d' || project.categoryKey === 'brochures') && (
-              <span className="absolute bottom-2.5 left-2.5 z-20 px-2 py-0.5 rounded-none bg-[#0B291E] border border-[#1D6B4C] font-mono text-[10px] text-[#34D399]">
+              <span className="absolute bottom-2.5 left-2.5 z-20 font-mono text-[10px] text-[#F2F5F3]">
                 {project.badge}
               </span>
             )}
 
-            <span className="absolute top-2.5 right-2.5 z-20 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none bg-[#0B291E] border border-[#1D6B4C] font-mono text-[10px] font-medium text-[#34D399]">
+            <span className="absolute top-2.5 right-2.5 z-20 inline-flex items-center gap-1.5 font-mono text-[10px] font-medium text-[#F2F5F3]">
               <ViewerIcon type={project.viewerType} />
               {project.viewerBadge}
             </span>
@@ -112,17 +112,17 @@ export function ProjectCard({ project, index = 0, onSelect }: ProjectCardProps) 
         {/* Hairline Tags & Sharp Buttons */}
         <div className="px-5 pb-5 pt-0 space-y-3">
           {project.tags.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#222B27]">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 pt-3 border-t border-[#222B27]">
               {project.tags.slice(0, 3).map((tag) => (
                 <span
                   key={tag}
-                  className="px-2 py-0.5 rounded-none bg-[#151B18] border border-[#222B27] font-mono text-[10px] text-[#94A09B]"
+                  className="font-mono text-[10px] text-[#94A09B]"
                 >
                   {tag}
                 </span>
               ))}
               {project.tags.length > 3 && (
-                <span className="px-1 py-0.5 font-mono text-[10px] text-[#5E6B65]">
+                <span className="font-mono text-[10px] text-[#5E6B65]">
                   +{project.tags.length - 3}
                 </span>
               )}

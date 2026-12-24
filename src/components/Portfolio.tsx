@@ -86,17 +86,13 @@ export function Portfolio() {
   return (
     <section id="work" className="border-t border-[#222B27]">
       {/* Showcase Header & Category Jump Bar */}
-      <div className="max-w-7xl mx-auto px-6 md:px-10 pt-20 pb-10 space-y-8">
-        <div className="space-y-3">
-          <span className="inline-block px-2.5 py-1 rounded-none bg-[#0B291E] border border-[#1D6B4C] font-mono text-[10px] uppercase tracking-widest text-[#34D399]">
-            Project Showcase
-          </span>
+      <div className="max-w-7xl mx-auto px-6 md:px-10 pt-20 pb-10 space-y-7">
+        <div className="space-y-2.5">
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-[#F2F5F3] leading-tight">
-            Categorized Sections
+            Selected Work
           </h2>
           <p className="text-sm md:text-base text-[#94A09B] max-w-2xl">
-            Every discipline lives in its own dedicated section with a tailored 3D mockup viewer.
-            Scroll through Section 01 to swap all {totalApparelGraphics} T-shirt designs live.
+            Apparel graphics, brand identities, brochures, and print layouts — including all {totalApparelGraphics} T-shirt designs live in 3D.
           </p>
         </div>
 
@@ -120,7 +116,7 @@ export function Portfolio() {
                 <span className="text-[10px] text-[#5E6B65]">{cat.displayIndex}</span>
                 <Icon className="w-3.5 h-3.5 text-[#94A09B]" />
                 <span>{cat.shortLabel}</span>
-                <span className="px-1.5 py-0.5 rounded-none text-[10px] bg-[#0B291E] border border-[#1D6B4C] text-[#34D399]">
+                <span className="font-mono text-[10px] text-[#F2F5F3]">
                   {badgeCount}
                 </span>
               </a>
@@ -148,26 +144,21 @@ export function Portfolio() {
               {/* Category Section Header */}
               {!isBrandShowcase && (
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                  <div className="space-y-2.5">
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-[11px] font-medium text-[#94A09B] tracking-widest">
+                  <div className="space-y-2">
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-xs text-[#5E6B65] tabular-nums">
                         {cat.displayIndex}
                       </span>
-                      <span className="h-px w-5 bg-[#3A4842]" />
-                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none bg-[#0B291E] border border-[#1D6B4C] font-mono text-[10px] uppercase tracking-wider text-[#34D399]">
-                        <Icon className="w-3 h-3" />
-                        {cat.viewerLabel}
-                      </span>
+                      <h3 className="font-display text-xl sm:text-2xl md:text-3xl text-[#F2F5F3] leading-snug">
+                        {cat.label}
+                      </h3>
                     </div>
-                    <h3 className="font-display text-xl sm:text-2xl md:text-3xl text-[#F2F5F3] leading-snug">
-                      {cat.label}
-                    </h3>
                     <p className="text-xs sm:text-sm text-[#94A09B] max-w-2xl leading-relaxed">
                       {cat.description}
                     </p>
                   </div>
 
-                  <span className="self-start sm:self-auto shrink-0 px-3 py-1 rounded-none bg-[#0F1311] border border-[#222B27] font-mono text-[11px] uppercase tracking-wider text-[#94A09B]">
+                  <span className="self-start sm:self-auto shrink-0 font-mono text-[11px] uppercase tracking-wider text-[#5E6B65]">
                     {isApparel
                       ? `${items.length} Series / ${totalApparelGraphics} Designs`
                       : `${items.length} ${items.length === 1 ? 'Project' : 'Projects'}`}

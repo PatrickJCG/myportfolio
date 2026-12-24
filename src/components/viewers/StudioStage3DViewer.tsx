@@ -77,7 +77,7 @@ export function StudioStage3DViewer({ project }: StudioStage3DViewerProps) {
     <div className="flex flex-col h-full w-full justify-between p-4 sm:p-6 gap-4 select-none">
       {/* Top Toolbar */}
       <div className="flex items-center justify-between gap-2 z-20">
-        <span className="font-mono text-[10px] uppercase text-[#34D399] px-2.5 py-1 rounded-none bg-[#0B291E] border border-[#1D6B4C] truncate">
+        <span className="font-mono text-[10px] uppercase text-[#F2F5F3] truncate">
           {activeItem.label}
           {gallery.length > 1 && ` · ${activeIdx + 1}/${gallery.length}`}
         </span>

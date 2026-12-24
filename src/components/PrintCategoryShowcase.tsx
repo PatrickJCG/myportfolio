@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, Layers, Repeat } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { PrintSubCategory, Project } from '../types';
 
 interface PrintCategoryShowcaseProps {
@@ -7,14 +8,12 @@ interface PrintCategoryShowcaseProps {
   onSelectPrint: (project: Project) => void;
 }
 
-type PrintFilter = 'all' | PrintSubCategory;
-
 interface PrintGroupDef {
   key: PrintSubCategory;
   title: string;
   subtitle: string;
-  gridClass: string;
-  stageClass: string;
+  heightClass: string;
+  expandedFlexClass: string;
 }
 
 const GROUP_DEFS: PrintGroupDef[] = [
@@ -22,253 +21,322 @@ const GROUP_DEFS: PrintGroupDef[] = [
     key: 'ads-banners',
     title: 'Magazine Ads & Exhibition Banner',
     subtitle: 'Full-page A4 print campaigns and large-format 2×5 ft trade show displays.',
-    gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4',
-    stageClass: 'h-[250px] sm:h-[270px]',
+    heightClass: 'md:h-[430px]',
+    expandedFlexClass: 'flex-[4.5]',
   },
   {
     key: 'calendars-notebooks',
     title: 'Calendars & Corporate Notebook',
     subtitle: 'Multi-page 2025/2026 desktop calendar decks and a 28-page branded notebook system.',
-    gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4',
-    stageClass: 'h-[220px] sm:h-[240px]',
+    heightClass: 'md:h-[390px]',
+    expandedFlexClass: 'flex-[4]',
   },
   {
     key: 'cards-id',
     title: 'Calling Cards & Employee ID',
     subtitle: 'Double-sided corporate calling cards with QR vCards and employee ID badge layouts.',
-    gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4',
-    stageClass: 'h-[195px] sm:h-[210px]',
+    heightClass: 'md:h-[340px]',
+    expandedFlexClass: 'flex-[5]',
   },
 ];
 
-function PrintTile({
-  project,
-  onSelect,
-  stageClassName,
-  dualFace = false,
-}: {
-  key?: string;
-  project: Project;
-  onSelect: (project: Project) => void;
-  stageClassName: string;
-  dualFace?: boolean;
-}) {
-  const [hovered, setHovered] = useState(false);
-  const canHoverFlip = !dualFace && Boolean(project.flipBackImageUrl);
+function ExpandedArtwork({ project, compact = false }: { project: Project; compact?: boolean }) {
+  if (project.flipBackImageUrl) {
+    return (
+      <div
+        className={`flex items-center justify-center gap-3 sm:gap-5 w-full h-full ${
+          compact ? 'p-4' : 'p-5 sm:p-6'
+        }`}
+      >
+        <div className="flex-1 h-full flex flex-col items-center justify-center gap-1.5 min-w-0">
+          <img
+            src={project.imageUrl}
+            alt={`${project.title} — front`}
+            loading="lazy"
+            draggable={false}
+            className="max-w-full max-h-[calc(100%-18px)] object-contain"
+          />
+          <span className="font-mono text-[9px] uppercase tracking-widest text-[#94A09B]">
+            Front
+          </span>
+        </div>
+        <div className="flex-1 h-full flex flex-col items-center justify-center gap-1.5 min-w-0">
+          <img
+            src={project.flipBackImageUrl}
+            alt={`${project.title} — back`}
+            loading="lazy"
+            draggable={false}
+            className="max-w-full max-h-[calc(100%-18px)] object-contain"
+          />
+          <span className="font-mono text-[9px] uppercase tracking-widest text-[#94A09B]">
+            Back
+          </span>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <button
-      type="button"
-      onClick={() => onSelect(project)}
-      onMouseEnter={() => canHoverFlip && setHovered(true)}
-      onMouseLeave={() => canHoverFlip && setHovered(false)}
-      className="group rounded-none border border-[#222B27] hover:border-[#F2F5F3] bg-[#0F1311] transition-colors text-left flex flex-col overflow-hidden"
+    <div
+      className={`w-full h-full flex items-center justify-center ${
+        compact ? 'p-4' : 'p-5 sm:p-6'
+      }`}
     >
-      {/* Archival Dark Mat Preview Area */}
-      <div
-        className={`relative w-full bg-[#090B0A] p-3.5 sm:p-5 flex items-center justify-center overflow-hidden ${stageClassName}`}
-      >
-        {project.badge && (
-          <span className="absolute top-2.5 left-2.5 z-10 font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-none bg-[#0B291E] border border-[#1D6B4C] text-[#34D399]">
-            {project.badge}
-          </span>
-        )}
+      <img
+        src={project.imageUrl}
+        alt={project.title}
+        loading="lazy"
+        draggable={false}
+        className="max-w-full max-h-full object-contain"
+      />
+    </div>
+  );
+}
 
-        {canHoverFlip && (
-          <span
-            className={`absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 font-mono text-[8px] uppercase tracking-wider px-1.5 py-0.5 rounded-none border transition-colors ${
-              hovered
-                ? 'bg-[#F2F5F3] border-[#F2F5F3] text-[#090B0A]'
-                : 'bg-[#0F1311] border-[#222B27] text-[#94A09B]'
-            }`}
-          >
-            <Repeat className="w-2.5 h-2.5" />
-            {hovered ? 'Back' : 'Hover Flip'}
-          </span>
-        )}
+function AccordionGroup({
+  group,
+  items,
+  onSelectPrint,
+}: {
+  key?: string;
+  group: PrintGroupDef;
+  items: Project[];
+  onSelectPrint: (project: Project) => void;
+}) {
+  const [activeId, setActiveId] = useState<string>(items[0]?.id ?? '');
+  const shouldReduceMotion = useReducedMotion();
 
-        {!canHoverFlip && project.gallery && project.gallery.length > 1 && (
-          <span className="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 font-mono text-[8px] uppercase tracking-wider px-1.5 py-0.5 rounded-none bg-[#0F1311] border border-[#222B27] text-[#94A09B]">
-            <Layers className="w-2.5 h-2.5" />
-            {project.gallery.length}
-          </span>
-        )}
+  const resolvedActiveId = items.some((i) => i.id === activeId)
+    ? activeId
+    : items[0]?.id ?? '';
 
-        {dualFace && project.flipBackImageUrl ? (
-          <div className="flex items-center justify-center gap-3 sm:gap-4 w-full h-full pt-5">
-            <div className="flex-1 h-full flex flex-col items-center justify-center gap-1.5 min-w-0">
-              <img
-                src={project.imageUrl}
-                alt={`${project.title} — front`}
-                loading="lazy"
-                draggable={false}
-                className="max-w-full max-h-[calc(100%-16px)] object-contain transition-transform duration-300 group-hover:-translate-y-0.5"
-              />
-              <span className="font-mono text-[8px] uppercase tracking-widest text-[#5E6B65]">
-                Front
-              </span>
-            </div>
-            <div className="flex-1 h-full flex flex-col items-center justify-center gap-1.5 min-w-0">
-              <img
-                src={project.flipBackImageUrl}
-                alt={`${project.title} — back`}
-                loading="lazy"
-                draggable={false}
-                className="max-w-full max-h-[calc(100%-16px)] object-contain transition-transform duration-300 group-hover:translate-y-0.5"
-              />
-              <span className="font-mono text-[8px] uppercase tracking-widest text-[#5E6B65]">
-                Back
-              </span>
-            </div>
+  return (
+    <div className="py-8 first:pt-2 last:pb-0 space-y-5">
+      {/* Group Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <span className="shrink-0 w-1.5 h-1.5 rounded-none bg-emerald-500" />
+            <h4 className="font-display text-sm sm:text-base text-[#F2F5F3] tracking-wide">
+              {group.title}
+            </h4>
           </div>
-        ) : (
-          <div className="relative w-full h-full flex items-center justify-center pt-4">
-            <img
-              src={project.imageUrl}
-              alt={project.title}
-              loading="lazy"
-              draggable={false}
-              className={`max-w-full max-h-full object-contain transition-all duration-300 ${
-                canHoverFlip && hovered
-                  ? 'opacity-0 scale-95'
-                  : 'opacity-100 group-hover:scale-[1.03]'
-              }`}
-            />
-            {canHoverFlip && project.flipBackImageUrl && (
-              <img
-                src={project.flipBackImageUrl}
-                alt={`${project.title} — back`}
-                loading="lazy"
-                draggable={false}
-                className={`absolute inset-0 m-auto max-w-full max-h-full object-contain transition-all duration-300 ${
-                  hovered ? 'opacity-100 scale-[1.03]' : 'opacity-0 scale-95 pointer-events-none'
-                }`}
-              />
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Flat Sharp Metadata Strip */}
-      <div className="bg-[#0F1311] border-t border-[#222B27] px-3.5 py-2.5 flex items-center justify-between gap-2.5">
-        <div className="min-w-0 space-y-0.5">
-          <div className="font-display text-[11px] sm:text-xs text-[#F2F5F3] truncate leading-snug">
-            {project.title}
-          </div>
-          <div className="font-mono text-[9px] uppercase tracking-wider text-[#94A09B] truncate">
-            {project.categoryLabel}
-          </div>
+          <p className="text-xs text-[#94A09B] max-w-2xl leading-relaxed">
+            {group.subtitle}
+          </p>
         </div>
-        <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-[#5E6B65] group-hover:text-[#34D399] transition-colors" />
+
+        <span className="self-start sm:self-auto shrink-0 font-mono text-[10px] uppercase tracking-wider text-[#5E6B65]">
+          {items.length} {items.length === 1 ? 'Item' : 'Items'}
+        </span>
       </div>
-    </button>
+
+      {/* Desktop Horizontal Image Accordion */}
+      <div className={`hidden md:flex items-stretch gap-2.5 ${group.heightClass}`}>
+        {items.map((item, idx) => {
+          const isActive = item.id === resolvedActiveId;
+
+          return (
+            <div
+              key={item.id}
+              role="button"
+              tabIndex={0}
+              aria-expanded={isActive}
+              onMouseEnter={() => {
+                if (!isActive) setActiveId(item.id);
+              }}
+              onFocus={() => {
+                if (!isActive) setActiveId(item.id);
+              }}
+              onClick={() => {
+                if (isActive) onSelectPrint(item);
+                else setActiveId(item.id);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  if (isActive) onSelectPrint(item);
+                  else setActiveId(item.id);
+                }
+              }}
+              className={`group relative rounded-none border overflow-hidden flex flex-col cursor-pointer outline-none focus-visible:border-[#F2F5F3] ${
+                shouldReduceMotion
+                  ? ''
+                  : 'transition-[flex-grow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]'
+              } ${
+                isActive
+                  ? `${group.expandedFlexClass} border-[#F2F5F3] bg-[#0F1311]`
+                  : 'flex-[1] min-w-[74px] border-[#222B27] hover:border-[#3A4842] bg-[#090B0A]'
+              }`}
+            >
+              {isActive ? (
+                <>
+                  {/* Thin 2px Emerald Active Bar */}
+                  <div className="h-[2px] w-full bg-emerald-500 shrink-0" />
+
+                  {/* Expanded Artwork Stage */}
+                  <motion.div
+                    key={item.id}
+                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.985 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                    className="relative flex-1 min-h-0 bg-[#090B0A] overflow-hidden"
+                  >
+                    <ExpandedArtwork project={item} />
+                  </motion.div>
+
+                  {/* Bottom Metadata Strip */}
+                  <div className="shrink-0 bg-[#0F1311] border-t border-[#222B27] px-4 py-3 flex items-center justify-between gap-4">
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="font-display text-xs sm:text-sm text-[#F2F5F3] truncate leading-snug">
+                        {item.title}
+                      </div>
+                      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[#F2F5F3]/80">
+                        {item.badge && <span>{item.badge}</span>}
+                        {item.badge && <span className="text-[#5E6B65]">·</span>}
+                        <span className="text-[#94A09B] truncate">{item.categoryLabel}</span>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectPrint(item);
+                      }}
+                      className="shrink-0 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[#F2F5F3] hover:text-[#34D399] transition-colors"
+                    >
+                      Inspect
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {/* Dimmed Background Preview Slice */}
+                  <img
+                    src={item.imageUrl}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    draggable={false}
+                    className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 transition-opacity duration-300"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[#090B0A]/65 group-hover:bg-[#090B0A]/50 transition-colors duration-300"
+                  />
+
+                  {/* Vertical Slice Overlay */}
+                  <div className="relative z-10 flex flex-col items-center justify-between h-full py-4 px-2">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#F2F5F3] tabular-nums">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+
+                    <span className="[writing-mode:vertical-rl] rotate-180 font-display text-[11px] tracking-wider text-[#D0D8D4] group-hover:text-[#F2F5F3] truncate max-h-[240px] transition-colors">
+                      {item.title}
+                    </span>
+                  </div>
+                </>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Mobile Vertical Image Accordion */}
+      <div className="flex flex-col gap-2 md:hidden">
+        {items.map((item) => {
+          const isActive = item.id === resolvedActiveId;
+          return (
+            <div
+              key={item.id}
+              className={`rounded-none border overflow-hidden transition-colors ${
+                isActive
+                  ? 'border-[#F2F5F3] bg-[#0F1311]'
+                  : 'border-[#222B27] bg-[#0F1311]'
+              }`}
+            >
+              <button
+                type="button"
+                aria-expanded={isActive}
+                onClick={() => setActiveId(isActive ? '' : item.id)}
+                className="w-full px-4 py-3 flex items-center justify-between gap-3 text-left"
+              >
+                <div className="min-w-0 space-y-0.5">
+                  <div className="font-display text-xs text-[#F2F5F3] truncate">
+                    {item.title}
+                  </div>
+                  <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-wider text-[#F2F5F3]/80">
+                    {item.badge && <span>{item.badge}</span>}
+                    {item.badge && <span className="text-[#5E6B65]">·</span>}
+                    <span className="text-[#94A09B] truncate">{item.categoryLabel}</span>
+                  </div>
+                </div>
+                <ChevronDown
+                  className={`w-4 h-4 shrink-0 text-[#94A09B] transition-transform duration-300 ${
+                    isActive ? 'rotate-180 text-[#F2F5F3]' : ''
+                  }`}
+                />
+              </button>
+
+              <AnimatePresence initial={false}>
+                {isActive && (
+                  <motion.div
+                    initial={shouldReduceMotion ? false : { height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={shouldReduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="h-[240px] bg-[#090B0A] border-t border-[#222B27]">
+                      <ExpandedArtwork project={item} compact />
+                    </div>
+                    <div className="px-4 py-2.5 border-t border-[#222B27] flex items-center justify-end">
+                      <button
+                        type="button"
+                        onClick={() => onSelectPrint(item)}
+                        className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[#F2F5F3] hover:text-[#34D399] transition-colors"
+                      >
+                        Inspect
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
 /**
- * Cleanly separated by-category showcase for Print Layouts & Displays:
- * Magazine Ads & Banner, Calendars & Corporate Notebook, and Calling Cards & Employee ID.
+ * Interactive Image Accordion Showcase for Print Layouts & Displays,
+ * separated into Magazine Ads & Banner, Calendars & Notebook, and Calling Cards & ID.
  */
 export function PrintCategoryShowcase({ prints, onSelectPrint }: PrintCategoryShowcaseProps) {
-  const [filter, setFilter] = useState<PrintFilter>('all');
-
-  const counts = useMemo(() => {
-    let ads = 0;
-    let cal = 0;
-    let cards = 0;
-    prints.forEach((p) => {
-      if (p.printSubCategory === 'ads-banners') ads += 1;
-      else if (p.printSubCategory === 'calendars-notebooks') cal += 1;
-      else if (p.printSubCategory === 'cards-id') cards += 1;
-    });
-    return { ads, cal, cards };
-  }, [prints]);
-
-  const visibleGroups = useMemo(() => {
-    const defs = filter === 'all' ? GROUP_DEFS : GROUP_DEFS.filter((g) => g.key === filter);
-    return defs
-      .map((def) => ({
+  const visibleGroups = useMemo(
+    () =>
+      GROUP_DEFS.map((def) => ({
         def,
         items: prints.filter((p) => p.printSubCategory === def.key),
-      }))
-      .filter((g) => g.items.length > 0);
-  }, [prints, filter]);
-
-  const filterTabs: { key: PrintFilter; label: string; count: number }[] = [
-    { key: 'all', label: 'All', count: prints.length },
-    { key: 'ads-banners', label: 'Ads & Banner', count: counts.ads },
-    { key: 'calendars-notebooks', label: 'Calendars & Notebook', count: counts.cal },
-    { key: 'cards-id', label: 'Calling Cards & ID', count: counts.cards },
-  ];
+      })).filter((g) => g.items.length > 0),
+    [prints]
+  );
 
   return (
-    <div className="space-y-6">
-      {/* Top Category Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#222B27]">
-        <div className="flex flex-wrap items-center gap-2">
-          {filterTabs.map((tab) => {
-            const isActive = filter === tab.key;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => setFilter(tab.key)}
-                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-none border font-mono text-[10px] uppercase tracking-wider transition-colors ${
-                  isActive
-                    ? 'bg-[#0B291E] border-[#1D6B4C] text-[#34D399]'
-                    : 'bg-[#0F1311] border-[#222B27] text-[#94A09B] hover:text-[#F2F5F3] hover:border-[#F2F5F3]'
-                }`}
-              >
-                <span>{tab.label}</span>
-                <span className={isActive ? 'text-[#34D399]' : 'text-[#5E6B65]'}>
-                  {tab.count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <span className="font-mono text-[10px] uppercase tracking-wider text-[#5E6B65] hidden sm:inline">
-          Hover calling cards to flip · Click any item to inspect
-        </span>
-      </div>
-
-      {/* Separated Category Subsections */}
-      <div className="divide-y divide-[#222B27]">
-        {visibleGroups.map(({ def, items }) => (
-          <div key={def.key} className="py-8 first:pt-2 last:pb-0 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="shrink-0 w-1.5 h-1.5 rounded-none bg-emerald-500" />
-                  <h4 className="font-display text-sm sm:text-base text-[#F2F5F3] tracking-wide">
-                    {def.title}
-                  </h4>
-                </div>
-                <p className="text-xs text-[#94A09B] max-w-2xl leading-relaxed">
-                  {def.subtitle}
-                </p>
-              </div>
-
-              <span className="self-start sm:self-auto shrink-0 px-2.5 py-1 rounded-none bg-[#0F1311] border border-[#222B27] font-mono text-[10px] uppercase tracking-wider text-[#94A09B]">
-                {items.length} {items.length === 1 ? 'Item' : 'Items'}
-              </span>
-            </div>
-
-            <div className={`grid ${def.gridClass}`}>
-              {items.map((item) => (
-                <PrintTile
-                  key={item.id}
-                  project={item}
-                  onSelect={onSelectPrint}
-                  stageClassName={def.stageClass}
-                  dualFace={item.id === 'print-id-ccdi'}
-                />
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+    <div className="divide-y divide-[#222B27]">
+      {visibleGroups.map(({ def, items }) => (
+        <AccordionGroup
+          key={def.key}
+          group={def}
+          items={items}
+          onSelectPrint={onSelectPrint}
+        />
+      ))}
     </div>
   );
 }

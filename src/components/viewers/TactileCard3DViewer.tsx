@@ -97,7 +97,7 @@ export function TactileCard3DViewer({ project }: TactileCard3DViewerProps) {
             </button>
           </div>
         ) : (
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase text-[#34D399] px-2.5 py-1 rounded-none bg-[#0B291E] border border-[#1D6B4C]">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase text-[#F2F5F3]">
             <Sparkles className="w-3 h-3" />
             3D Card Finish
           </span>
