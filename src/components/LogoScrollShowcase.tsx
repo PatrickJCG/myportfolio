@@ -66,8 +66,12 @@ function OppositeLogoRail({
   const trackRef = useRef<HTMLDivElement>(null);
 
   const [maxShift, setMaxShift] = useState(0);
-  const [atStart, setAtStart] = useState(direction === 'left');
-  const [atEnd, setAtEnd] = useState(direction === 'right');
+  const boundsRef = useRef({
+    atStart: direction === 'left',
+    atEnd: direction === 'right',
+  });
+  const [atStart, setAtStart] = useState(boundsRef.current.atStart);
+  const [atEnd, setAtEnd] = useState(boundsRef.current.atEnd);
 
   useEffect(() => {
     const measure = () => {
@@ -84,12 +88,10 @@ function OppositeLogoRail({
     const ro = new ResizeObserver(measure);
     if (viewportRef.current) ro.observe(viewportRef.current);
     if (trackRef.current) ro.observe(trackRef.current);
-    window.addEventListener('resize', measure);
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
-      window.removeEventListener('resize', measure);
     };
   }, [group.key, items.length, onMeasureShift]);
 
@@ -117,13 +119,16 @@ function OppositeLogoRail({
 
   const syncBounds = useCallback(
     (curX: number) => {
-      if (maxShift <= 1) {
-        setAtStart(true);
-        setAtEnd(true);
-        return;
+      const nextStart = maxShift <= 1 ? true : curX >= -2;
+      const nextEnd = maxShift <= 1 ? true : curX <= -maxShift + 2;
+      if (nextStart !== boundsRef.current.atStart) {
+        boundsRef.current.atStart = nextStart;
+        setAtStart(nextStart);
       }
-      setAtStart(curX >= -2);
-      setAtEnd(curX <= -maxShift + 2);
+      if (nextEnd !== boundsRef.current.atEnd) {
+        boundsRef.current.atEnd = nextEnd;
+        setAtEnd(nextEnd);
+      }
     },
     [maxShift]
   );
@@ -228,6 +233,7 @@ function OppositeLogoRail({
                     src={logo.imageUrl}
                     alt={`${logo.title} — full color`}
                     loading="lazy"
+                    decoding="async"
                     draggable={false}
                     className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105"
                   />
@@ -243,6 +249,7 @@ function OppositeLogoRail({
                       src={logo.logoWhiteUrl || logo.imageUrl}
                       alt={`${logo.title} — all-white`}
                       loading="lazy"
+                      decoding="async"
                       draggable={false}
                       className="max-w-full max-h-full object-contain"
                     />
@@ -256,6 +263,7 @@ function OppositeLogoRail({
                       src={logo.logoBlackUrl || logo.imageUrl}
                       alt={`${logo.title} — all-black`}
                       loading="lazy"
+                      decoding="async"
                       draggable={false}
                       className="max-w-full max-h-full object-contain"
                     />

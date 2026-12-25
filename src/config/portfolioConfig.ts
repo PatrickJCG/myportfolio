@@ -8,7 +8,9 @@ import { SkillCategory, CodingProject, Project, ProjectCategoryKey } from '../ty
 import {
   skillCategories,
   devSkillCategories,
+  hybridSkillCategories,
   codingProjects as allCodingProjects,
+  hybridCodingProjects,
   projects as allProjects,
 } from '../data';
 
@@ -49,29 +51,31 @@ export interface PortfolioConfig {
   allowedProjectCategories: ProjectCategoryKey[];
   skillCategoryNames: string[];
   aboutTitle: string;
+  aboutLeftBlocks?: { label: string; text: string }[];
   aboutProfileSummary: string;
   aboutProfileHighlights: string[];
+  aboutToolsSubtitle?: string;
   contactTagline: string;
   showPortfolioSection: boolean;
   showCodingSection: boolean;
 }
 
 const hybridHero: HeroConfig = {
-  eyebrow: 'Design Technologist',
-  headlineLead: 'Crafting minimalist brand systems & interactive React experiences.',
+  eyebrow: 'MARKETING DESIGN & WEB SUPPORT',
+  headlineLead: 'Marketing visuals, print collateral & simple web pages.',
   summary:
-    '7+ years bridging commercial design—brochures, brand identities, 3D mockups—with fast, type-safe React engineering.',
+    '7+ years supporting B2B marketing and sales teams with catalogs, pitch decks, 3D mockups, and responsive web pages.',
   stats: [
-    { value: '7+ yrs', label: 'Commercial design & ops' },
-    { value: '27', label: 'T-shirt designs in 3D' },
-    { value: '26', label: 'Brochures & catalogs' },
+    { value: '7+ yrs', label: 'Marketing & design' },
+    { value: '26', label: 'Sales brochures & catalogs' },
+    { value: '27', label: '3D apparel mockups' },
   ],
   ctas: [
     { label: 'Explore Projects', href: '#work', style: 'primary', iconName: 'Palette' },
-    { label: 'Engineering', href: '#coding', style: 'secondary', iconName: 'Code2' },
+    { label: 'Web Tools', href: '#coding', style: 'secondary', iconName: 'Code2' },
     { label: 'Contact', href: '#contact', style: 'ghost', iconName: 'Mail' },
   ],
-  availability: 'Available for Design Technologist & React roles',
+  availability: 'Open to roles in graphic design, marketing support, multimedia VA, and web design.',
   previewProjectIds: ['apparel-pickleball-icons', 'catalog-ei-farm', 'brochure-altrimo'],
 };
 
@@ -95,14 +99,14 @@ const devHero: HeroConfig = {
 };
 
 const designHero: HeroConfig = {
-  eyebrow: 'Digital & Web Designer',
-  headlineLead: 'Minimalist brand identities, print collateral & 3D mockups.',
+  eyebrow: 'GRAPHIC & MARKETING DESIGNER',
+  headlineLead: 'Brand assets, print collateral & 3D product mockups.',
   summary:
-    '7+ years delivering corporate brochures, brand systems, apparel graphics, web UI prototypes, and 3D packaging renders for real commercial clients.',
+    '7+ years designing logos, B2B catalogs, and pitch decks from concept to print-ready files.',
   stats: [
     { value: '7+ yrs', label: 'Commercial design work' },
     { value: '26', label: 'Brochures & catalogs' },
-    { value: '27', label: 'T-shirt designs in 3D' },
+    { value: '27', label: '3D apparel mockups' },
   ],
   ctas: [
     { label: 'View Portfolio', href: '#work', style: 'primary', iconName: 'Palette' },
@@ -116,7 +120,7 @@ const designHero: HeroConfig = {
 const hybridNav: NavConfig = {
   links: [
     { label: 'Work', href: '#work' },
-    { label: 'Engineering', href: '#coding' },
+    { label: 'Web Tools', href: '#coding' },
     { label: 'Experience', href: '#experience' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
@@ -146,17 +150,29 @@ export const portfolioConfigs: Record<ViewMode, PortfolioConfig> = {
     hero: hybridHero,
     nav: hybridNav,
     allowedProjectCategories: ['all'],
-    skillCategoryNames: ['Design & Prototyping', 'Engineering', 'AI & Infrastructure'],
-    aboutTitle: 'Design Technologist',
-    aboutProfileSummary:
-      'Combining 7+ years of commercial graphic design & digital media creation with front-end React engineering and IT operations.',
-    aboutProfileHighlights: [
-      'Design & Prototyping: Web layouts, brand systems, print & 3D mockups',
-      'Engineering & Ops: React applications, workflow automation & IT hosting',
-      'Atomic Design architecture & high-performance UI execution',
+    skillCategoryNames: ['DESIGN & 3D', 'WEB & DIGITAL', 'MARKETING & WORKFLOW'],
+    aboutTitle: 'MARKETING & DESIGN SUPPORT',
+    aboutLeftBlocks: [
+      {
+        label: 'PRINT, BRAND & 3D',
+        text: 'I have 7+ years of experience creating print-ready brochures, catalogs, logos, marketing visuals, and 3D product mockups for B2B brands.',
+      },
+      {
+        label: 'DIGITAL & WEB SUPPORT',
+        text: 'I also turn designs into responsive web pages using React and CSS, and use AI tools and simple automations to speed up day-to-day marketing work.',
+      },
     ],
+    aboutProfileSummary:
+      'Helping marketing and sales teams stay on-brand across print, 3D, and the web.',
+    aboutProfileHighlights: [
+      'Print & Branding: Catalogs, brochures, logos, and pitch decks',
+      'Digital & 3D: Social visuals, photo retouching, and Blender mockups',
+      'Web & Workflow: Simple React sites, Trello tracking, and AI tools',
+    ],
+    aboutToolsSubtitle:
+      'Software and tools I use across print, digital marketing, and web projects.',
     contactTagline:
-      'Whether you need a Design Technologist, Front-End React Developer, brand system designer, or IT operations support, reach out anytime.',
+      'Open to roles in graphic design, marketing support, multimedia VA, and web design.',
     showPortfolioSection: true,
     showCodingSection: true,
   },
@@ -206,6 +222,7 @@ export const portfolioConfigs: Record<ViewMode, PortfolioConfig> = {
 };
 
 export function getFilteredSkillCategories(mode: ViewMode): SkillCategory[] {
+  if (mode === 'hybrid') return hybridSkillCategories;
   if (mode === 'dev') return devSkillCategories;
   const { skillCategoryNames } = portfolioConfigs[mode];
   return skillCategories.filter((cat) => skillCategoryNames.includes(cat.category));
@@ -213,6 +230,7 @@ export function getFilteredSkillCategories(mode: ViewMode): SkillCategory[] {
 
 export function getFilteredCodingProjects(mode: ViewMode): CodingProject[] {
   if (mode === 'design') return [];
+  if (mode === 'hybrid') return hybridCodingProjects;
   return allCodingProjects;
 }
 

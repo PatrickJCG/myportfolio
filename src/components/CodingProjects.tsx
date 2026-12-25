@@ -14,11 +14,12 @@ export function CodingProjects() {
     >
       <div className="mb-12 space-y-2.5">
         <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-[#F2F5F3] leading-tight">
-          {mode === 'dev' ? 'React & Systems' : 'Engineering'}
+          {mode === 'dev' ? 'React & Systems' : 'Web & Automation'}
         </h2>
         <p className="text-sm md:text-base text-[#94A09B] max-w-2xl">
-          Web applications, AI workflows, and internal automation systems built with React,
-          TypeScript, Vite, and Atomic Design architecture.
+          {mode === 'dev'
+            ? 'Web applications, AI workflows, and internal automation systems built with React, TypeScript, Vite, and Atomic Design architecture.'
+            : 'Websites, internal tools, and workflow automations built with React, TypeScript, and Vite.'}
         </p>
       </div>
 

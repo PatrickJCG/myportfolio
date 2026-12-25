@@ -16,10 +16,10 @@ export function TactileCard3DViewer({ project }: TactileCard3DViewerProps) {
   const canFlip = project.viewerType === 'card-flip' && Boolean(project.flipBackImageUrl);
   const [isFlipped, setIsFlipped] = useState(false);
   const [zoomed, setZoomed] = useState(false);
-  const [panOrigin, setPanOrigin] = useState({ x: 50, y: 50 });
   const shouldReduceMotion = useReducedMotion();
 
   const stageRef = useRef<HTMLDivElement>(null);
+  const zoomTargetRef = useRef<HTMLImageElement>(null);
   const rawTiltX = useMotionValue(4);
   const rawTiltY = useMotionValue(-6);
   const sheenX = useMotionValue(50);
@@ -32,7 +32,14 @@ export function TactileCard3DViewer({ project }: TactileCard3DViewerProps) {
   useEffect(() => {
     setIsFlipped(false);
     setZoomed(false);
+    if (zoomTargetRef.current) zoomTargetRef.current.style.transformOrigin = '50% 50%';
   }, [project.id]);
+
+  useEffect(() => {
+    if (!zoomed && zoomTargetRef.current) {
+      zoomTargetRef.current.style.transformOrigin = '50% 50%';
+    }
+  }, [zoomed]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = stageRef.current?.getBoundingClientRect();
@@ -44,7 +51,9 @@ export function TactileCard3DViewer({ project }: TactileCard3DViewerProps) {
     sheenY.set(py * 100);
 
     if (zoomed) {
-      setPanOrigin({ x: px * 100, y: py * 100 });
+      if (zoomTargetRef.current) {
+        zoomTargetRef.current.style.transformOrigin = `${px * 100}% ${py * 100}%`;
+      }
       return;
     }
 
@@ -191,15 +200,12 @@ export function TactileCard3DViewer({ project }: TactileCard3DViewerProps) {
           ) : (
             <div className="relative w-full overflow-hidden rounded-2xl ring-1 ring-emerald-200/15 shadow-[0_28px_60px_rgba(0,0,0,0.62)] bg-[#0E1613]">
               <motion.img
+                ref={zoomTargetRef}
                 src={project.imageUrl}
                 alt={project.title}
+                decoding="async"
                 animate={{ scale: zoomed ? 1.85 : 1 }}
                 transition={{ type: 'spring', stiffness: 180, damping: 24 }}
-                style={
-                  zoomed
-                    ? { transformOrigin: `${panOrigin.x}% ${panOrigin.y}%` }
-                    : undefined
-                }
                 className="w-full max-h-[390px] object-contain"
               />
               {!zoomed && (

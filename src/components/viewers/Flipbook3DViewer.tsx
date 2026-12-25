@@ -191,15 +191,22 @@ function MultiPageFlipbook3D({
   const [spreadIdx, setSpreadIdx] = useState(0);
   const [flip, setFlip] = useState<FlipAnimState | null>(null);
   const [zoomed, setZoomed] = useState(false);
-  const [panOrigin, setPanOrigin] = useState({ x: 50, y: 50 });
   const flipCounterRef = useRef(0);
   const stageRef = useRef<HTMLDivElement>(null);
+  const zoomTargetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setSpreadIdx(0);
     setFlip(null);
     setZoomed(false);
+    if (zoomTargetRef.current) zoomTargetRef.current.style.transformOrigin = '50% 50%';
   }, [project.id]);
+
+  useEffect(() => {
+    if (!zoomed && zoomTargetRef.current) {
+      zoomTargetRef.current.style.transformOrigin = '50% 50%';
+    }
+  }, [zoomed]);
 
   // Preload neighboring spreads so turning pages feels instantaneous
   useEffect(() => {
@@ -249,23 +256,24 @@ function MultiPageFlipbook3D({
     }
   };
 
-  // Keyboard ← / → navigation
+  // Keyboard ← / → navigation (only in fullscreen modal to avoid hijacking inline scroll/keys)
   useEffect(() => {
+    if (embedded) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') goToSpread(spreadIdx + 1);
       else if (e.key === 'ArrowLeft') goToSpread(spreadIdx - 1);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [spreadIdx, flip, totalSpreads]);
+  }, [embedded, spreadIdx, flip, totalSpreads]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!zoomed) return;
+    if (!zoomed || !zoomTargetRef.current) return;
     const rect = stageRef.current?.getBoundingClientRect();
     if (!rect) return;
     const px = ((e.clientX - rect.left) / rect.width) * 100;
     const py = ((e.clientY - rect.top) / rect.height) * 100;
-    setPanOrigin({ x: px, y: py });
+    zoomTargetRef.current.style.transformOrigin = `${px}% ${py}%`;
   };
 
   const current = spreads[spreadIdx] ?? spreads[0];
@@ -315,6 +323,7 @@ function MultiPageFlipbook3D({
           } ${zoomed ? 'cursor-zoom-out' : 'cursor-pointer'}`}
         >
         <motion.div
+          ref={zoomTargetRef}
           animate={{
             x: zoomed ? '0%' : shiftX,
             scale: zoomed ? 1.85 : 1,
@@ -324,7 +333,6 @@ function MultiPageFlipbook3D({
             aspectRatio: `${spreadAspect}`,
             maxWidth: `${maxBookWidth}px`,
             transformStyle: 'preserve-3d',
-            ...(zoomed ? { transformOrigin: `${panOrigin.x}% ${panOrigin.y}%` } : {}),
           }}
           className="relative w-full preserve-3d will-change-transform"
         >
@@ -341,6 +349,7 @@ function MultiPageFlipbook3D({
                 <img
                   src={baseLeft}
                   alt={`${project.title} left page`}
+                  decoding="async"
                   draggable={false}
                   className="w-full h-full object-fill"
                 />
@@ -363,6 +372,7 @@ function MultiPageFlipbook3D({
                 <img
                   src={baseRight}
                   alt={`${project.title} right page`}
+                  decoding="async"
                   draggable={false}
                   className="w-full h-full object-fill"
                 />
@@ -551,15 +561,23 @@ function DoubleSidedFlip3D({
 }) {
   const [isBack, setIsBack] = useState(false);
   const [zoomed, setZoomed] = useState(false);
-  const [panOrigin, setPanOrigin] = useState({ x: 50, y: 50 });
   const stageRef = useRef<HTMLDivElement>(null);
+  const zoomTargetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setIsBack(false);
     setZoomed(false);
+    if (zoomTargetRef.current) zoomTargetRef.current.style.transformOrigin = '50% 50%';
   }, [project.id]);
 
   useEffect(() => {
+    if (!zoomed && zoomTargetRef.current) {
+      zoomTargetRef.current.style.transformOrigin = '50% 50%';
+    }
+  }, [zoomed]);
+
+  useEffect(() => {
+    if (embedded) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         setZoomed(false);
@@ -568,16 +586,15 @@ function DoubleSidedFlip3D({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [embedded]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!zoomed) return;
+    if (!zoomed || !zoomTargetRef.current) return;
     const rect = stageRef.current?.getBoundingClientRect();
     if (!rect) return;
-    setPanOrigin({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-    });
+    const px = ((e.clientX - rect.left) / rect.width) * 100;
+    const py = ((e.clientY - rect.top) / rect.height) * 100;
+    zoomTargetRef.current.style.transformOrigin = `${px}% ${py}%`;
   };
 
   return (
@@ -602,6 +619,7 @@ function DoubleSidedFlip3D({
           } ${zoomed ? 'cursor-zoom-out' : 'cursor-pointer'}`}
         >
         <motion.div
+          ref={zoomTargetRef}
           animate={{
             rotateY: isBack ? 180 : 0,
             scale: zoomed ? 1.85 : 1,
@@ -610,7 +628,6 @@ function DoubleSidedFlip3D({
           style={{
             aspectRatio: `${aspect}`,
             transformStyle: 'preserve-3d',
-            ...(zoomed ? { transformOrigin: `${panOrigin.x}% ${panOrigin.y}%` } : {}),
           }}
           className={`relative preserve-3d will-change-transform ${
             aspect > 1.1
@@ -627,6 +644,7 @@ function DoubleSidedFlip3D({
             <img
               src={pages[0]}
               alt={`${project.title} front`}
+              decoding="async"
               draggable={false}
               className="w-full h-full object-contain"
             />
@@ -640,6 +658,7 @@ function DoubleSidedFlip3D({
             <img
               src={pages[1]}
               alt={`${project.title} back`}
+              decoding="async"
               draggable={false}
               className="w-full h-full object-contain"
             />
@@ -681,21 +700,27 @@ function SinglePageSheetViewer({
   onOpenFullscreen?: () => void;
 }) {
   const [zoomed, setZoomed] = useState(false);
-  const [panOrigin, setPanOrigin] = useState({ x: 50, y: 50 });
   const stageRef = useRef<HTMLDivElement>(null);
+  const zoomTargetRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     setZoomed(false);
+    if (zoomTargetRef.current) zoomTargetRef.current.style.transformOrigin = '50% 50%';
   }, [project.id]);
 
+  useEffect(() => {
+    if (!zoomed && zoomTargetRef.current) {
+      zoomTargetRef.current.style.transformOrigin = '50% 50%';
+    }
+  }, [zoomed]);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!zoomed) return;
+    if (!zoomed || !zoomTargetRef.current) return;
     const rect = stageRef.current?.getBoundingClientRect();
     if (!rect) return;
-    setPanOrigin({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-    });
+    const px = ((e.clientX - rect.left) / rect.width) * 100;
+    const py = ((e.clientY - rect.top) / rect.height) * 100;
+    zoomTargetRef.current.style.transformOrigin = `${px}% ${py}%`;
   };
 
   return (
@@ -720,14 +745,13 @@ function SinglePageSheetViewer({
           } ${zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
         >
           <motion.img
+            ref={zoomTargetRef}
             src={project.imageUrl}
             alt={project.title}
+            decoding="async"
             draggable={false}
             animate={{ scale: zoomed ? 1.85 : 1 }}
             transition={{ type: 'spring', stiffness: 170, damping: 26 }}
-            style={
-              zoomed ? { transformOrigin: `${panOrigin.x}% ${panOrigin.y}%` } : undefined
-            }
             className={`${
               embedded ? 'max-h-[340px]' : 'max-h-[420px]'
             } w-auto object-contain will-change-transform`}

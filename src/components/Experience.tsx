@@ -1,7 +1,13 @@
 import { Building2, Calendar } from 'lucide-react';
 import { workExperiences } from '../data';
-import { useViewMode } from '../context/RouteContext';
+import { useViewMode, ViewMode } from '../context/RouteContext';
 import { CalmFadeIn } from './motion/MotionPrimitives';
+
+const EXPERIENCE_SUBTITLE: Record<ViewMode, string> = {
+  hybrid: '7+ years in marketing design, print production, and digital support.',
+  dev: '7+ years in IT support and internal tools, building practical React web apps and workflow automations.',
+  design: '7+ years in commercial graphic design, print production, brand assets, and 3D mockups.',
+};
 
 export function Experience() {
   const mode = useViewMode();
@@ -17,8 +23,7 @@ export function Experience() {
             Experience
           </h2>
           <p className="text-sm md:text-base text-[#94A09B] max-w-2xl">
-            7+ years simultaneously leading commercial design, brand systems, front-end
-            development, and technical operations.
+            {EXPERIENCE_SUBTITLE[mode]}
           </p>
         </div>
 
@@ -39,7 +44,7 @@ export function Experience() {
                     )}
                   </div>
                   <h3 className="font-display text-xl sm:text-2xl text-[#F2F5F3] leading-snug">
-                    {exp.role}
+                    {exp.roleByMode?.[mode] ?? exp.role}
                   </h3>
                 </div>
 
@@ -49,18 +54,33 @@ export function Experience() {
                 </span>
               </div>
 
-              {/* Unboxed Two-Column Editorial Layout */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-                <div className="lg:col-span-7 space-y-5">
+              {/* Mode-Specific Responsibility Content */}
+              {mode === 'dev' && exp.devFocusItems ? (
+                <div className="space-y-5">
                   <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#5E6B65]">
-                    {mode === 'dev'
-                      ? 'Visual Asset Management'
-                      : 'Design & Visual Systems'}
+                    Systems, Web & Automation
                   </h4>
-
-                  <div className="space-y-5">
-                    {exp.designResponsibilities.map((item, i) => (
-                      <div key={i} className="space-y-1">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {exp.devFocusItems.map((item, i) => (
+                      <div key={i} className="space-y-1.5">
+                        <div className="font-display text-xs sm:text-sm text-[#F2F5F3]">
+                          {item.title}
+                        </div>
+                        <p className="text-xs sm:text-[13px] text-[#94A09B] leading-relaxed">
+                          {item.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : mode === 'design' && exp.designFocusItems ? (
+                <div className="space-y-5">
+                  <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#5E6B65]">
+                    Design, Print & 3D
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
+                    {exp.designFocusItems.map((item, i) => (
+                      <div key={i} className="space-y-1.5">
                         <div className="font-display text-xs sm:text-sm text-[#F2F5F3]">
                           {item.title}
                         </div>
@@ -71,58 +91,81 @@ export function Experience() {
                     ))}
                   </div>
                 </div>
+              ) : (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+                  <div className="lg:col-span-7 space-y-5">
+                    <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#5E6B65]">
+                      Design & Visual Systems
+                    </h4>
 
-                <div className="lg:col-span-5 lg:pl-8 lg:border-l border-[#222B27] space-y-5">
-                  <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#5E6B65]">
-                    Technical & IT Ops
-                  </h4>
-
-                  <ul className="space-y-3.5">
-                    {exp.itResponsibilities.map((item, i) => {
-                      const parts = item.split(': ');
-                      const hasTitle = parts.length > 1;
-                      return (
-                        <li
-                          key={i}
-                          className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#94A09B] leading-relaxed"
-                        >
-                          <span className="text-[#5E6B65] font-mono shrink-0">—</span>
-                          <span>
-                            {hasTitle ? (
-                              <>
-                                <strong className="font-medium text-[#F2F5F3]">
-                                  {parts[0]}:{' '}
-                                </strong>
-                                {parts.slice(1).join(': ')}
-                              </>
-                            ) : (
-                              item
-                            )}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              </div>
-
-              {/* Cross-Functional Delivery */}
-              <div className="pt-6 border-t border-[#222B27] space-y-4">
-                <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#5E6B65]">
-                  Cross-Functional Delivery
-                </h4>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {exp.generalResponsibilities.map((resp, i) => (
-                    <div
-                      key={i}
-                      className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#D0D8D4] leading-relaxed"
-                    >
-                      <span className="text-[#5E6B65] font-mono shrink-0">—</span>
-                      <span>{resp}</span>
+                    <div className="space-y-5">
+                      {exp.designResponsibilities.map((item, i) => (
+                        <div key={i} className="space-y-1">
+                          <div className="font-display text-xs sm:text-sm text-[#F2F5F3]">
+                            {item.title}
+                          </div>
+                          <p className="text-xs sm:text-[13px] text-[#94A09B] leading-relaxed max-w-xl">
+                            {item.description}
+                          </p>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  </div>
+
+                  <div className="lg:col-span-5 lg:pl-8 lg:border-l border-[#222B27] space-y-5">
+                    <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#5E6B65]">
+                      Digital & Marketing Ops
+                    </h4>
+
+                    <ul className="space-y-3.5">
+                      {exp.itResponsibilities.map((item, i) => {
+                        const parts = item.split(': ');
+                        const hasTitle = parts.length > 1;
+                        return (
+                          <li
+                            key={i}
+                            className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#94A09B] leading-relaxed"
+                          >
+                            <span className="text-[#5E6B65] font-mono shrink-0">—</span>
+                            <span>
+                              {hasTitle ? (
+                                <>
+                                  <strong className="font-medium text-[#F2F5F3]">
+                                    {parts[0]}:{' '}
+                                  </strong>
+                                  {parts.slice(1).join(': ')}
+                                </>
+                              ) : (
+                                item
+                              )}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
                 </div>
-              </div>
+              )}
+
+              {/* Cross-Functional Delivery (only rendered if populated) */}
+              {exp.generalResponsibilities.length > 0 && (
+                <div className="pt-6 border-t border-[#222B27] space-y-4">
+                  <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#5E6B65]">
+                    Cross-Functional Delivery
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {exp.generalResponsibilities.map((resp, i) => (
+                      <div
+                        key={i}
+                        className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#D0D8D4] leading-relaxed"
+                      >
+                        <span className="text-[#5E6B65] font-mono shrink-0">—</span>
+                        <span>{resp}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ))}
         </div>

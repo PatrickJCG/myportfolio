@@ -5,7 +5,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { DecalGeometry } from 'three/examples/jsm/geometries/DecalGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { ShirtColorKey } from '../../types';
-import { SHIRT_COLORWAYS } from './ShirtMockupCanvas';
+import { SHIRT_COLORWAYS } from '../../constants/shirtColorways';
 
 export type CameraPreset = 'front' | 'three-quarter' | 'closeup';
 export type PrintFinish = 'matte' | 'satin' | 'puff';
@@ -31,10 +31,15 @@ export interface ThreeShirtCanvasProps {
 // Module-level shared caches (instant swaps across chapters & modal opens)
 // ─────────────────────────────────────────────────────────────────────────────
 const MODEL_URL = '/models/shirt_baked.glb';
+interface ProcessedArtwork {
+  canvas: HTMLCanvasElement;
+  width: number;
+  height: number;
+}
 let cachedGltfPromise: Promise<THREE.Mesh> | null = null;
-const cachedTextures = new Map<string, Promise<THREE.Texture>>();
-let cachedShadowTexture: THREE.CanvasTexture | null = null;
-let cachedPuffBumpTexture: THREE.CanvasTexture | null = null;
+const cachedArtworkCanvases = new Map<string, Promise<ProcessedArtwork>>();
+let cachedShadowCanvas: HTMLCanvasElement | null = null;
+let cachedPuffBumpCanvas: HTMLCanvasElement | null = null;
 
 function loadShirtMeshTemplate(): Promise<THREE.Mesh> {
   if (!cachedGltfPromise) {
@@ -53,42 +58,47 @@ function loadShirtMeshTemplate(): Promise<THREE.Mesh> {
   return cachedGltfPromise;
 }
 
-function loadArtworkTexture(url: string, maxAnisotropy: number): Promise<THREE.Texture> {
-  const existing = cachedTextures.get(url);
+function loadArtworkCanvas(url: string): Promise<ProcessedArtwork> {
+  const existing = cachedArtworkCanvases.get(url);
   if (existing) return existing;
 
-  const promise = new Promise<THREE.Texture>((resolve, reject) => {
+  const promise = new Promise<ProcessedArtwork>((resolve, reject) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.onload = () => {
+      const natW = img.naturalWidth || 512;
+      const natH = img.naturalHeight || 512;
       const maxDim = 1536;
-      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
-      const w = Math.max(1, Math.round((img.naturalWidth || 512) * scale));
-      const h = Math.max(1, Math.round((img.naturalHeight || 512) * scale));
+      const scale = Math.min(1, maxDim / Math.max(natW, natH));
+      const w = Math.max(1, Math.round(natW * scale));
+      const h = Math.max(1, Math.round(natH * scale));
 
-      // Step 1: draw onto temporary canvas to detect tight non-transparent bounding box
-      const tmp = document.createElement('canvas');
-      tmp.width = w;
-      tmp.height = h;
-      const tmpCtx = tmp.getContext('2d', { willReadFrequently: true });
+      // Step 1: fast 256px-max probe canvas to detect tight non-transparent bounding box (~36x fewer pixels)
+      const probeScale = Math.min(1, 256 / Math.max(natW, natH));
+      const pw = Math.max(1, Math.round(natW * probeScale));
+      const ph = Math.max(1, Math.round(natH * probeScale));
+      const probe = document.createElement('canvas');
+      probe.width = pw;
+      probe.height = ph;
+      const probeCtx = probe.getContext('2d', { willReadFrequently: true });
 
       let minX = 0;
       let minY = 0;
       let maxX = w - 1;
       let maxY = h - 1;
 
-      if (tmpCtx) {
-        tmpCtx.drawImage(img, 0, 0, w, h);
-        const data = tmpCtx.getImageData(0, 0, w, h).data;
+      if (probeCtx) {
+        probeCtx.drawImage(img, 0, 0, pw, ph);
+        const data = probeCtx.getImageData(0, 0, pw, ph).data;
         let found = false;
-        let bMinX = w;
-        let bMinY = h;
+        let bMinX = pw;
+        let bMinY = ph;
         let bMaxX = 0;
         let bMaxY = 0;
 
-        for (let y = 0; y < h; y++) {
-          const rowOffset = y * w * 4;
-          for (let x = 0; x < w; x++) {
+        for (let y = 0; y < ph; y++) {
+          const rowOffset = y * pw * 4;
+          for (let x = 0; x < pw; x++) {
             if (data[rowOffset + x * 4 + 3] > 12) {
               if (x < bMinX) bMinX = x;
               if (x > bMaxX) bMaxX = x;
@@ -100,15 +110,28 @@ function loadArtworkTexture(url: string, maxAnisotropy: number): Promise<THREE.T
         }
 
         if (found) {
-          minX = bMinX;
-          minY = bMinY;
-          maxX = bMaxX;
-          maxY = bMaxY;
+          const sx = natW / pw;
+          const sy = natH / ph;
+          minX = Math.max(0, Math.floor((bMinX - 1) * sx));
+          minY = Math.max(0, Math.floor((bMinY - 1) * sy));
+          maxX = Math.min(natW - 1, Math.ceil((bMaxX + 2) * sx));
+          maxY = Math.min(natH - 1, Math.ceil((bMaxY + 2) * sy));
+        } else {
+          minX = 0;
+          minY = 0;
+          maxX = natW - 1;
+          maxY = natH - 1;
         }
+      } else {
+        maxX = natW - 1;
+        maxY = natH - 1;
       }
 
-      const cropW = Math.max(1, maxX - minX + 1);
-      const cropH = Math.max(1, maxY - minY + 1);
+      const srcCropW = Math.max(1, maxX - minX + 1);
+      const srcCropH = Math.max(1, maxY - minY + 1);
+      const outScale = Math.min(1, maxDim / Math.max(srcCropW, srcCropH));
+      const cropW = Math.max(1, Math.round(srcCropW * outScale));
+      const cropH = Math.max(1, Math.round(srcCropH * outScale));
       // Add subtle 2% transparent safety margin so edges never clip
       const pad = Math.round(Math.max(cropW, cropH) * 0.02);
 
@@ -119,33 +142,29 @@ function loadArtworkTexture(url: string, maxAnisotropy: number): Promise<THREE.T
       const outCtx = out.getContext('2d');
       if (outCtx) {
         outCtx.filter = 'contrast(1.12) saturate(1.16)';
-        outCtx.drawImage(tmp, minX, minY, cropW, cropH, pad, pad, cropW, cropH);
+        outCtx.drawImage(img, minX, minY, srcCropW, srcCropH, pad, pad, cropW, cropH);
         outCtx.filter = 'none';
       }
 
-      const tex = new THREE.CanvasTexture(outCtx ? out : img);
-      tex.wrapS = THREE.ClampToEdgeWrapping;
-      tex.wrapT = THREE.ClampToEdgeWrapping;
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = maxAnisotropy;
-      tex.minFilter = THREE.LinearMipmapLinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-      tex.generateMipmaps = true;
-      tex.needsUpdate = true;
-      tex.userData.trimmedWidth = out.width;
-      tex.userData.trimmedHeight = out.height;
-      resolve(tex);
+      resolve({
+        canvas: out,
+        width: out.width,
+        height: out.height,
+      });
     };
-    img.onerror = (err) => reject(err);
+    img.onerror = (err) => {
+      cachedArtworkCanvases.delete(url);
+      reject(err);
+    };
     img.src = url;
   });
 
-  cachedTextures.set(url, promise);
+  cachedArtworkCanvases.set(url, promise);
   return promise;
 }
 
-function getContactShadowTexture(): THREE.CanvasTexture {
-  if (cachedShadowTexture) return cachedShadowTexture;
+function getContactShadowCanvas(): HTMLCanvasElement {
+  if (cachedShadowCanvas) return cachedShadowCanvas;
   const size = 256;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -157,12 +176,12 @@ function getContactShadowTexture(): THREE.CanvasTexture {
   grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
-  cachedShadowTexture = new THREE.CanvasTexture(canvas);
-  return cachedShadowTexture;
+  cachedShadowCanvas = canvas;
+  return canvas;
 }
 
-function getPuffBumpTexture(): THREE.CanvasTexture {
-  if (cachedPuffBumpTexture) return cachedPuffBumpTexture;
+function getPuffBumpCanvas(): HTMLCanvasElement {
+  if (cachedPuffBumpCanvas) return cachedPuffBumpCanvas;
   const size = 128;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -177,12 +196,8 @@ function getPuffBumpTexture(): THREE.CanvasTexture {
     img.data[i + 3] = 255;
   }
   ctx.putImageData(img, 0, 0);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(6, 6);
-  cachedPuffBumpTexture = tex;
-  return tex;
+  cachedPuffBumpCanvas = canvas;
+  return canvas;
 }
 
 // Horizontal-plane camera presets with full collar & hem breathing room
@@ -251,6 +266,8 @@ export function ThreeShirtCanvas({
     shirtMat: THREE.MeshStandardMaterial | null;
     decalMesh: THREE.Mesh | null;
     decalMat: THREE.MeshStandardMaterial | null;
+    decalTex: THREE.CanvasTexture | null;
+    puffBumpTex: THREE.CanvasTexture | null;
     decalOpacity: number;
     maxAnisotropy: number;
     applyArtwork?: (url: string) => void;
@@ -260,6 +277,8 @@ export function ThreeShirtCanvas({
     shirtMat: null,
     decalMesh: null,
     decalMat: null,
+    decalTex: null,
+    puffBumpTex: null,
     decalOpacity: 1,
     maxAnisotropy: 4,
   });
@@ -282,7 +301,7 @@ export function ThreeShirtCanvas({
       const cfg = FINISH_SETTINGS[printFinish];
       mat.roughness = cfg.roughness;
       mat.metalness = cfg.metalness;
-      mat.bumpMap = printFinish === 'puff' ? getPuffBumpTexture() : null;
+      mat.bumpMap = printFinish === 'puff' ? sceneStateRef.current.puffBumpTex : null;
       mat.bumpScale = cfg.bumpScale;
       mat.needsUpdate = true;
     }
@@ -335,8 +354,10 @@ export function ThreeShirtCanvas({
 
     // Soft studio softbox environment lighting (Virtual Threads look)
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    const roomEnv = new RoomEnvironment();
+    const envTarget = pmrem.fromScene(roomEnv, 0.04);
     scene.environment = envTarget.texture;
+    roomEnv.dispose();
     pmrem.dispose();
 
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 25);
@@ -362,10 +383,17 @@ export function ThreeShirtCanvas({
     backFill.position.set(1.6, 0.6, -3.0);
     scene.add(backFill);
 
-    // Grounded Contact Shadow
+    // Grounded Contact Shadow (instance-owned texture for multi-context WebGL safety)
+    const shadowTex = new THREE.CanvasTexture(getContactShadowCanvas());
+    const puffBumpTex = new THREE.CanvasTexture(getPuffBumpCanvas());
+    puffBumpTex.wrapS = THREE.RepeatWrapping;
+    puffBumpTex.wrapT = THREE.RepeatWrapping;
+    puffBumpTex.repeat.set(6, 6);
+    sceneStateRef.current.puffBumpTex = puffBumpTex;
+
     const shadowGeo = new THREE.PlaneGeometry(1.15, 0.62);
     const shadowMat = new THREE.MeshBasicMaterial({
-      map: getContactShadowTexture(),
+      map: shadowTex,
       transparent: true,
       opacity: 0.62,
       depthWrite: false,
@@ -432,27 +460,29 @@ export function ThreeShirtCanvas({
       window.addEventListener('pointerup', onPointerUp);
     }
 
+    // Reusable identity-matrix mesh clone so DecalGeometry projections never skew or allocate
+    let identityMesh: THREE.Mesh | null = null;
+
     // Helper: project a transparent PNG artwork cleanly onto the front chest mesh
     const applyArtwork = (url: string) => {
       const shirtMesh = sceneStateRef.current.shirtMesh;
       if (!shirtMesh || !url) return;
 
       const requestedUrl = url;
-      loadArtworkTexture(url, maxAnisotropy)
-        .then((tex) => {
+      loadArtworkCanvas(url)
+        .then((processed) => {
           if (disposed || artworkUrlRef.current !== requestedUrl) return;
-          const img = tex.image as HTMLCanvasElement | HTMLImageElement | undefined;
-          const natW =
-            (tex.userData.trimmedWidth as number | undefined) ||
-            (img as HTMLImageElement)?.naturalWidth ||
-            img?.width ||
-            1;
-          const natH =
-            (tex.userData.trimmedHeight as number | undefined) ||
-            (img as HTMLImageElement)?.naturalHeight ||
-            img?.height ||
-            1;
-          const aspect = natW / natH;
+          const tex = new THREE.CanvasTexture(processed.canvas);
+          tex.wrapS = THREE.ClampToEdgeWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = maxAnisotropy;
+          tex.minFilter = THREE.LinearMipmapLinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          tex.generateMipmaps = true;
+          tex.needsUpdate = true;
+
+          const aspect = processed.width / Math.max(1, processed.height);
 
           let decalW = CHEST_MAX_W;
           let decalH = decalW / aspect;
@@ -461,9 +491,10 @@ export function ThreeShirtCanvas({
             decalW = decalH * aspect;
           }
 
-          // Project DecalGeometry in isolated identity-world mesh clone so pivot transforms never skew projection
-          const identityMesh = new THREE.Mesh(shirtMesh.geometry);
-          identityMesh.updateMatrixWorld(true);
+          if (!identityMesh) {
+            identityMesh = new THREE.Mesh(shirtMesh.geometry);
+            identityMesh.updateMatrixWorld(true);
+          }
           const decalGeo = new DecalGeometry(
             identityMesh,
             CHEST_CENTER.clone(),
@@ -478,6 +509,11 @@ export function ThreeShirtCanvas({
             sceneStateRef.current.decalMesh.geometry.dispose();
           }
 
+          if (sceneStateRef.current.decalTex) {
+            sceneStateRef.current.decalTex.dispose();
+          }
+          sceneStateRef.current.decalTex = tex;
+
           let mat = sceneStateRef.current.decalMat;
           if (!mat) {
             mat = new THREE.MeshStandardMaterial({
@@ -489,7 +525,7 @@ export function ThreeShirtCanvas({
               roughness: finishCfg.roughness,
               metalness: finishCfg.metalness,
               envMapIntensity: 0,
-              bumpMap: printFinishRef.current === 'puff' ? getPuffBumpTexture() : null,
+              bumpMap: printFinishRef.current === 'puff' ? puffBumpTex : null,
               bumpScale: finishCfg.bumpScale,
               depthTest: true,
               depthWrite: false,
@@ -575,25 +611,17 @@ export function ThreeShirtCanvas({
     });
     resizeObserver.observe(container);
 
-    // Pause GPU loop completely whenever off-screen
-    const io = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries.some((e) => e.isIntersecting);
-      },
-      { threshold: 0.01 }
-    );
-    io.observe(container);
-
-    // Smooth 60fps animation loop
+    // Smooth 60fps animation loop with true pause when off-screen or tab is hidden
     let lastTime = performance.now();
     let elapsed = 0;
 
     const animate = (now: number) => {
-      rafId = requestAnimationFrame(animate);
-      if (!isVisible) {
-        lastTime = now;
+      if (disposed || !isVisible || document.hidden) {
+        rafId = 0;
         return;
       }
+
+      rafId = requestAnimationFrame(animate);
 
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
@@ -666,13 +694,44 @@ export function ThreeShirtCanvas({
       renderer.render(scene, camera);
     };
 
-    rafId = requestAnimationFrame(animate);
+    const startLoop = () => {
+      if (disposed || rafId !== 0 || !isVisible || document.hidden) return;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(animate);
+    };
+
+    const stopLoop = () => {
+      if (rafId !== 0) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    // Pause GPU loop completely whenever off-screen
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((e) => e.isIntersecting);
+        if (isVisible) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(container);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    startLoop();
 
     return () => {
       disposed = true;
-      cancelAnimationFrame(rafId);
+      stopLoop();
       resizeObserver.disconnect();
       io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       if (enableDragSpin && !enableOrbit) {
         renderer.domElement.removeEventListener('pointerdown', onPointerDown);
         window.removeEventListener('pointermove', onPointerMove);
@@ -681,11 +740,23 @@ export function ThreeShirtCanvas({
       controls?.dispose();
       shadowGeo.dispose();
       shadowMat.dispose();
+      shadowTex.dispose();
+      puffBumpTex.dispose();
       if (sceneStateRef.current.decalMesh) {
         sceneStateRef.current.decalMesh.geometry.dispose();
       }
+      sceneStateRef.current.decalTex?.dispose();
       sceneStateRef.current.decalMat?.dispose();
       sceneStateRef.current.shirtMat?.dispose();
+      identityMesh = null;
+      sceneStateRef.current.shirtMesh = null;
+      sceneStateRef.current.shirtMat = null;
+      sceneStateRef.current.decalMesh = null;
+      sceneStateRef.current.decalMat = null;
+      sceneStateRef.current.decalTex = null;
+      sceneStateRef.current.puffBumpTex = null;
+      sceneStateRef.current.applyArtwork = undefined;
+      sceneStateRef.current.controls = null;
       envTarget.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {

@@ -1,12 +1,23 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ExternalLink, Github, Tag, Layers } from 'lucide-react';
 import { Project } from '../types';
-import { Flipbook3DViewer } from './viewers/Flipbook3DViewer';
-import { TactileCard3DViewer } from './viewers/TactileCard3DViewer';
-import { DeviceFrame3DViewer } from './viewers/DeviceFrame3DViewer';
-import { StudioStage3DViewer } from './viewers/StudioStage3DViewer';
-import { Apparel3DViewer } from './viewers/Apparel3DViewer';
+
+const Flipbook3DViewer = lazy(() =>
+  import('./viewers/Flipbook3DViewer').then((m) => ({ default: m.Flipbook3DViewer }))
+);
+const TactileCard3DViewer = lazy(() =>
+  import('./viewers/TactileCard3DViewer').then((m) => ({ default: m.TactileCard3DViewer }))
+);
+const DeviceFrame3DViewer = lazy(() =>
+  import('./viewers/DeviceFrame3DViewer').then((m) => ({ default: m.DeviceFrame3DViewer }))
+);
+const StudioStage3DViewer = lazy(() =>
+  import('./viewers/StudioStage3DViewer').then((m) => ({ default: m.StudioStage3DViewer }))
+);
+const Apparel3DViewer = lazy(() =>
+  import('./viewers/Apparel3DViewer').then((m) => ({ default: m.Apparel3DViewer }))
+);
 
 interface ProjectModalProps {
   project: Project | null;
@@ -79,7 +90,18 @@ export function ProjectModal({ project, initialDesignId, onClose }: ProjectModal
 
             {/* Left ~60%: Flat 3D Mockup Stage */}
             <div className="lg:w-[60%] min-h-[380px] lg:min-h-[540px] bg-[#090B0A] border-b lg:border-b-0 lg:border-r border-[#222B27] flex flex-col">
-              {renderViewer(project, initialDesignId)}
+              <Suspense
+                fallback={
+                  <div className="flex-1 flex flex-col items-center justify-center gap-2.5">
+                    <div className="w-7 h-7 rounded-none border-2 border-[#222B27] border-t-[#F2F5F3] animate-spin" />
+                    <span className="font-mono text-[10px] tracking-widest uppercase text-[#94A09B]">
+                      Loading viewer…
+                    </span>
+                  </div>
+                }
+              >
+                {renderViewer(project, initialDesignId)}
+              </Suspense>
             </div>
 
             {/* Right ~40%: Flat Editorial Details Panel */}

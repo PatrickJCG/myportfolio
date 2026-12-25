@@ -9,7 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Project } from '../../types';
-import { SHIRT_COLORWAYS } from './ShirtMockupCanvas';
+import { SHIRT_COLORWAYS } from '../../constants/shirtColorways';
 import {
   ThreeShirtCanvas,
   CameraPreset,

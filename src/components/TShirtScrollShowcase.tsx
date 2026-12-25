@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   motion,
   useScroll,
@@ -8,8 +8,12 @@ import {
 } from 'motion/react';
 import { ArrowUpRight, Maximize2 } from 'lucide-react';
 import { Project } from '../types';
-import { SHIRT_COLORWAYS } from './viewers/ShirtMockupCanvas';
-import { ThreeShirtCanvas, CameraPreset } from './viewers/ThreeShirtCanvas';
+import { SHIRT_COLORWAYS } from '../constants/shirtColorways';
+import type { CameraPreset } from './viewers/ThreeShirtCanvas';
+
+const ThreeShirtCanvas = lazy(() =>
+  import('./viewers/ThreeShirtCanvas').then((m) => ({ default: m.ThreeShirtCanvas }))
+);
 
 interface TShirtScrollShowcaseProps {
   collections: Project[];
@@ -35,9 +39,26 @@ export function TShirtScrollShowcase({
   const [selectedDesignByChapter, setSelectedDesignByChapter] = useState<Record<number, number>>({});
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>('three-quarter');
   const [cameraTrigger, setCameraTrigger] = useState(0);
+  const [shouldMount3D, setShouldMount3D] = useState(false);
 
   const scrollAngleYRef = useRef(0);
   const scrollTiltXRef = useRef(0);
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el || shouldMount3D) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShouldMount3D(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '350px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [shouldMount3D]);
 
   const count = Math.max(collections.length, 1);
 
@@ -107,16 +128,36 @@ export function TShirtScrollShowcase({
 
             {/* Real WebGL 3D T-Shirt Canvas */}
             <div className="relative w-full h-[240px] sm:h-[380px] lg:h-[430px] bg-[#090B0A] border border-[#222B27] cursor-grab active:cursor-grabbing">
-              <ThreeShirtCanvas
-                artworkUrl={activeDesign.artworkUrl}
-                color="black"
-                printFinish="matte"
-                enableDragSpin
-                scrollAngleYRef={scrollAngleYRef}
-                scrollTiltXRef={scrollTiltXRef}
-                cameraPreset={cameraPreset}
-                cameraTrigger={cameraTrigger}
-              />
+              {shouldMount3D ? (
+                <Suspense
+                  fallback={
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 pointer-events-none">
+                      <div className="w-7 h-7 rounded-none border-2 border-[#222B27] border-t-[#F2F5F3] animate-spin" />
+                      <span className="font-mono text-[10px] tracking-widest uppercase text-[#94A09B]">
+                        Loading 3D Model…
+                      </span>
+                    </div>
+                  }
+                >
+                  <ThreeShirtCanvas
+                    artworkUrl={activeDesign.artworkUrl}
+                    color="black"
+                    printFinish="matte"
+                    enableDragSpin
+                    scrollAngleYRef={scrollAngleYRef}
+                    scrollTiltXRef={scrollTiltXRef}
+                    cameraPreset={cameraPreset}
+                    cameraTrigger={cameraTrigger}
+                  />
+                </Suspense>
+              ) : (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 pointer-events-none">
+                  <div className="w-7 h-7 rounded-none border-2 border-[#222B27] border-t-[#F2F5F3] animate-spin" />
+                  <span className="font-mono text-[10px] tracking-widest uppercase text-[#94A09B]">
+                    Loading 3D Model…
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Bottom Controls: Sharp Camera Angles + Flat Progress */}

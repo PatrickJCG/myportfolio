@@ -22,26 +22,41 @@ export function About() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-7 space-y-6">
-              {(mode === 'hybrid' || mode === 'design') && (
-                <div className="space-y-2">
-                  <h3 className="font-mono text-[11px] uppercase tracking-wider text-[#5E6B65]">
-                    Design & Visual Systems
-                  </h3>
-                  <p className="text-sm sm:text-[15px] text-[#D0D8D4] leading-relaxed max-w-2xl">
-                    {personalInfo.designBio}
-                  </p>
-                </div>
-              )}
+              {config.aboutLeftBlocks ? (
+                config.aboutLeftBlocks.map((block) => (
+                  <div key={block.label} className="space-y-2">
+                    <h3 className="font-mono text-[11px] uppercase tracking-wider text-[#5E6B65]">
+                      {block.label}
+                    </h3>
+                    <p className="text-sm sm:text-[15px] text-[#D0D8D4] leading-relaxed max-w-2xl">
+                      {block.text}
+                    </p>
+                  </div>
+                ))
+              ) : (
+                <>
+                  {(mode === 'hybrid' || mode === 'design') && (
+                    <div className="space-y-2">
+                      <h3 className="font-mono text-[11px] uppercase tracking-wider text-[#5E6B65]">
+                        Design & Visual Systems
+                      </h3>
+                      <p className="text-sm sm:text-[15px] text-[#D0D8D4] leading-relaxed max-w-2xl">
+                        {personalInfo.designBio}
+                      </p>
+                    </div>
+                  )}
 
-              {(mode === 'hybrid' || mode === 'dev') && (
-                <div className="space-y-2">
-                  <h3 className="font-mono text-[11px] uppercase tracking-wider text-[#5E6B65]">
-                    Front-End Engineering
-                  </h3>
-                  <p className="text-sm sm:text-[15px] text-[#D0D8D4] leading-relaxed max-w-2xl">
-                    {personalInfo.devBio}
-                  </p>
-                </div>
+                  {(mode === 'hybrid' || mode === 'dev') && (
+                    <div className="space-y-2">
+                      <h3 className="font-mono text-[11px] uppercase tracking-wider text-[#5E6B65]">
+                        Front-End Engineering
+                      </h3>
+                      <p className="text-sm sm:text-[15px] text-[#D0D8D4] leading-relaxed max-w-2xl">
+                        {personalInfo.devBio}
+                      </p>
+                    </div>
+                  )}
+                </>
               )}
             </div>
 
@@ -81,7 +96,8 @@ export function About() {
                   : 'Tools & Stack'}
             </h3>
             <p className="text-sm text-[#94A09B]">
-              Core software, frameworks, and operational tools used across commercial work.
+              {config.aboutToolsSubtitle ??
+                'Core software, frameworks, and operational tools used across commercial work.'}
             </p>
           </div>
 

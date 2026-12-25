@@ -1,37 +1,37 @@
 import { Project, PersonalInfo, CodingProject, WorkExperience, SkillCategory, ProjectCategoryKey } from './types';
 
 // Engineering Web Platform Mockups (preserved for Coding Projects section)
-import ccdiWebsiteMockupImg from './assets/images/engineering/ccdi_website_mockup.png';
-import taichiWebsiteMockupImg from './assets/images/engineering/taichi_website_mockup.png';
+import ccdiWebsiteMockupImg from './assets/images/engineering/ccdi_website_mockup.webp';
+import taichiWebsiteMockupImg from './assets/images/engineering/taichi_website_mockup.webp';
 
-// T-Shirt & Apparel Artwork (27 transparent PNG designs)
-import pickleballKingImg from './assets/images/tshirts/pickleball-king.png';
-import pickleballQueenImg from './assets/images/tshirts/pickleball-queen.png';
-import pickleballNinjaImg from './assets/images/tshirts/pickleball-ninja.png';
-import femalePickleballImg from './assets/images/tshirts/female-pickleball.png';
-import whoseServePlayerImg from './assets/images/tshirts/whose-serve-player.png';
-import heavyDinkerImg from './assets/images/tshirts/heavy-dinker.png';
+// T-Shirt & Apparel Artwork (27 transparent PNG/WebP designs)
+import pickleballKingImg from './assets/images/tshirts/pickleball-king.webp';
+import pickleballQueenImg from './assets/images/tshirts/pickleball-queen.webp';
+import pickleballNinjaImg from './assets/images/tshirts/pickleball-ninja.webp';
+import femalePickleballImg from './assets/images/tshirts/female-pickleball.webp';
+import whoseServePlayerImg from './assets/images/tshirts/whose-serve-player.webp';
+import heavyDinkerImg from './assets/images/tshirts/heavy-dinker.webp';
 import notArguingImg from './assets/images/tshirts/not-arguing-just-explaining.png';
-import grandpaPickleballImg from './assets/images/tshirts/grandpa-loves-pickleball.png';
-import pickleballStickmanImg from './assets/images/tshirts/pickleball-stickman.png';
-import mayThePaddleImg from './assets/images/tshirts/may-the-paddle-be-with-you.png';
+import grandpaPickleballImg from './assets/images/tshirts/grandpa-loves-pickleball.webp';
+import pickleballStickmanImg from './assets/images/tshirts/pickleball-stickman.webp';
+import mayThePaddleImg from './assets/images/tshirts/may-the-paddle-be-with-you.webp';
 import chasingMyDreamsImg from './assets/images/tshirts/chasing-my-dreams.png';
-import mindOfItsOwnImg from './assets/images/tshirts/mind-of-its-own.png';
-import lifeIsAPickleImg from './assets/images/tshirts/life-is-a-pickle.png';
-import perfectServeImg from './assets/images/tshirts/perfect-serve.png';
-import pickleballHorizonsImg from './assets/images/tshirts/pickleball-horizons.png';
-import howeverYouLookImg from './assets/images/tshirts/however-you-look-at-it.png';
-import ifItWasntForPickleballImg from './assets/images/tshirts/if-it-wasnt-for-pickleball.png';
-import jollyEnoughStarImg from './assets/images/tshirts/jolly-enough-star.png';
-import jollyEnoughCloseupImg from './assets/images/tshirts/jolly-enough-closeup.png';
-import jollyEnoughGiftsImg from './assets/images/tshirts/jolly-enough-gifts.png';
-import geniusLoadingImg from './assets/images/tshirts/genius-loading.png';
-import geniusBeaverImg from './assets/images/tshirts/genius-beaver.png';
-import trustMeKnowEverythingImg from './assets/images/tshirts/trust-me-i-know-everything.png';
-import apparentlyAttitudeImg from './assets/images/tshirts/apparently-has-attitude.png';
-import grumpyOldManKillinItImg from './assets/images/tshirts/grumpy-old-man-killin-it.png';
-import mindThinks25Img from './assets/images/tshirts/mind-thinks-25.png';
-import certifiedClassicImg from './assets/images/tshirts/certified-classic.png';
+import mindOfItsOwnImg from './assets/images/tshirts/mind-of-its-own.webp';
+import lifeIsAPickleImg from './assets/images/tshirts/life-is-a-pickle.webp';
+import perfectServeImg from './assets/images/tshirts/perfect-serve.webp';
+import pickleballHorizonsImg from './assets/images/tshirts/pickleball-horizons.webp';
+import howeverYouLookImg from './assets/images/tshirts/however-you-look-at-it.webp';
+import ifItWasntForPickleballImg from './assets/images/tshirts/if-it-wasnt-for-pickleball.webp';
+import jollyEnoughStarImg from './assets/images/tshirts/jolly-enough-star.webp';
+import jollyEnoughCloseupImg from './assets/images/tshirts/jolly-enough-closeup.webp';
+import jollyEnoughGiftsImg from './assets/images/tshirts/jolly-enough-gifts.webp';
+import geniusLoadingImg from './assets/images/tshirts/genius-loading.webp';
+import geniusBeaverImg from './assets/images/tshirts/genius-beaver.webp';
+import trustMeKnowEverythingImg from './assets/images/tshirts/trust-me-i-know-everything.webp';
+import apparentlyAttitudeImg from './assets/images/tshirts/apparently-has-attitude.webp';
+import grumpyOldManKillinItImg from './assets/images/tshirts/grumpy-old-man-killin-it.webp';
+import mindThinks25Img from './assets/images/tshirts/mind-thinks-25.webp';
+import certifiedClassicImg from './assets/images/tshirts/certified-classic.webp';
 
 export interface ShowcaseCategoryMeta {
   key: Exclude<ProjectCategoryKey, 'all'>;
@@ -188,9 +188,9 @@ export const codingProjects: CodingProject[] = [
     techStack: ["React 19", "Vite 8", "React Router 7", "REST API", "CSS Architecture"],
     description: "A personal technical sandbox project developed to master modern React 19 architecture. Engineered a responsive web application leveraging a RESTful API to execute real-time data querying, multi-criteria filtering, and persistent data tracking.",
     highlights: [
-      "Engineered robust state management utilizing React Hooks and the Context API, integrating with browser localStorage for persistent bookmarking and cross-session data synchronization.",
-      "Architected dynamic client-side routing using React Router 7, including parameterized detail pages and custom graceful error handling for asynchronous data fetching.",
-      "Designed a lightweight, highly responsive UI system using Vanilla CSS variables, Grid, and Flexbox, featuring animated skeleton loaders and optimized SVG assets."
+      "Added saved bookmarks that sync across browser sessions.",
+      "Added multi-page routing with React Router 7, including dynamic detail pages and clean error handling for API calls.",
+      "Built a fast, mobile-friendly layout with CSS Grid, Flexbox, loading states, and lightweight SVG icons."
     ],
     tag: "REST API Web Application",
     githubUrl: "https://github.com/PatrickJCG/rick-and-morty-explorer.git"
@@ -199,35 +199,63 @@ export const codingProjects: CodingProject[] = [
 
 export const workExperiences: WorkExperience[] = [
   {
-    company: "Tai Chi Newtech Inc.",
-    role: "UI/UX Designer & Technical Operations",
+    company: "Tai Chi Newtech Inc. & Clarkbase Construction (CCDI)",
+    role: "GRAPHIC DESIGNER & MARKETING ASSOCIATE",
+    roleByMode: {
+      hybrid: "GRAPHIC DESIGNER & MARKETING ASSOCIATE",
+      dev: "IT ADMINISTRATOR & FRONT-END SUPPORT",
+      design: "GRAPHIC DESIGNER & MARKETING ASSOCIATE",
+    },
     period: "Dec 2018 - Feb 2026",
-    location: "Philippines",
+    location: "Pampanga, Philippines",
     itResponsibilities: [
-      "Workflow Automation & Integrations: Designed and deployed automated internal forms (Travel, Leave, IT Equipment, Department Expenses) integrating directly with DingTalk, mapping complex approval hierarchies from initiator to final approver.",
-      "Internal Tooling & Business Logic: Architected custom spreadsheet tools leveraging functional logic to automate inventory tracking, calculate marketing service fees, and generate client service invoices.",
-      "Infrastructure & Security Management: Managed domain hosting setups, web deployments, and essential IT security protocols to ensure stable business operations."
+      "Web & Digital Assets: Built responsive web showcase pages and product catalogs on Vercel to support B2B sales presentations.",
+      "Workflow & Tracking: Managed design queues, asset handoffs, and deadlines in Trello, and set up DingTalk forms to speed up team approvals.",
+      "Reporting & Tools: Built Excel tools to track inventory, calculate marketing service fees, and speed up monthly reports."
     ],
     designResponsibilities: [
       {
-        title: "Visual Layouts & Reusable Templates",
-        description: "Designed structured layouts and professional B2B visual assets. Built organized, modular design templates to ensure visual consistency across deliverables."
+        title: "VISUAL LAYOUTS & TEMPLATES",
+        description: "Designed B2B brochures, catalogs, and pitch decks. Created reusable templates to keep brand visuals consistent across print and digital."
       },
       {
-        title: "Layout Optimization & Asset Management",
-        description: "Processed, compressed, and rigorously organized vector assets and typography to maintain strict brand standards across diverse media formats."
-      },
-      {
-        title: "Spatial UX & Structural Modeling",
-        description: "Prototyped physical structural designs and compliant mechanisms, applying functional usability principles to digital and physical product mockups."
+        title: "ASSET & PRINT MANAGEMENT",
+        description: "Organized vector assets, fonts, and print-ready files for vendors, keeping CMYK print and RGB digital files neatly separated."
       }
     ],
-    generalResponsibilities: [
-      "Strategic Operations & Branding: Formulate brand strategy and digital guidelines for cohesive commercial execution across web and print.",
-      "Workflow & Project Management: Coordinate cross-department projects, streamline asset delivery pipelines, and manage timelines using Trello.",
-      "Pre-Press & Digital Asset Production: Produce high-resolution production-ready print collateral and optimized web graphics.",
-      "Cross-Functional Team Collaboration: Partner with engineering, sales, and technical teams to design B2B product collateral and event media."
-    ]
+    devFocusItems: [
+      {
+        title: "Web Catalog & RFQ Site",
+        description: "Built and deployed a responsive React website for CCDI on Vercel to replace paper quotation forms."
+      },
+      {
+        title: "Workflow Automation",
+        description: "Created DingTalk digital forms and Excel VBA macros to cut down manual data entry."
+      },
+      {
+        title: "Systems & Access Admin",
+        description: "Managed Microsoft 365 (Exchange, Entra ID), role-based access (RBAC), and Bluehost/cPanel hosting."
+      }
+    ],
+    designFocusItems: [
+      {
+        title: "Brand & Vector Assets",
+        description: "Designed logos, vector illustrations, and typography systems for agricultural, truck, and construction lines."
+      },
+      {
+        title: "Print & Pre-Press",
+        description: "Produced print-ready catalogs, brochures, and spec sheets, coordinating with vendors for accurate CMYK color."
+      },
+      {
+        title: "3D Product Mockups",
+        description: "Created 3D equipment renders in Blender to support sales decks and marketing demos."
+      },
+      {
+        title: "Digital & Retouching",
+        description: "Handled photo retouching, layout templates, and campaign visuals using Photoshop, Illustrator, and Canva."
+      }
+    ],
+    generalResponsibilities: []
   }
 ];
 
@@ -321,6 +349,122 @@ export const skillCategories: SkillCategory[] = [
   }
 ];
 
+export const hybridCodingProjects: CodingProject[] = [
+  {
+    id: "3d-ideation",
+    title: "3D Ideation & Manufacturing Web App",
+    subtitle: "React | Vite | Gen AI SDK | Bambu Lab Hardware",
+    techStack: ["React", "Vite", "Gen AI SDK", "Bambu Lab Hardware", "React Hooks"],
+    description: "Built a React web app using generative AI to sketch 3D product ideas and prepare them for local 3D printing.",
+    highlights: [
+      "Connected multi-step AI prompts with the Google Gen AI SDK.",
+      "Set up Vite environment configs and reusable React components.",
+      "Ran local test prints using Bambu Lab P2S hardware to check generated parts."
+    ],
+    tag: "AI Web App",
+    githubUrl: "https://github.com/PatrickJCG/3D-Ideation.git"
+  },
+  {
+    id: "ccdi-website",
+    title: "Clarkbase Construction Dev't Inc. (CCDI) Web Platform",
+    subtitle: "React | TypeScript | Tailwind CSS | Vite",
+    techStack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+    description: "Built the corporate website showing project portfolios, construction services, and contact/quotation sections.",
+    highlights: [
+      "Organized clean, reusable React components with TypeScript.",
+      "Built a responsive layout using Tailwind CSS and deployed it on Vercel.",
+      "Turned brand logos and print layouts into working web pages."
+    ],
+    tag: "Corporate Website",
+    imageUrl: ccdiWebsiteMockupImg,
+    demoUrl: "https://ccdi-website.vercel.app/",
+    githubUrl: "https://github.com/patrickgalang/ccdi-website"
+  },
+  {
+    id: "taichi-website",
+    title: "Tai Chi Newtech Inc. Corporate Showcase",
+    subtitle: "React | TypeScript | Tailwind CSS | Vite",
+    techStack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+    description: "Built a product showcase site featuring agricultural catalogs, feed additive specs, and company branding.",
+    highlights: [
+      "Adapted Tai Chi's print catalogs and product sheets into clear web specs.",
+      "Built responsive React and TypeScript pages for desktop and mobile viewing."
+    ],
+    tag: "Product Showcase Site",
+    imageUrl: taichiWebsiteMockupImg,
+    demoUrl: "https://taichi-website-l6kx.vercel.app/",
+    githubUrl: "https://github.com/patrickgalang/taichi-newtech-showcase"
+  },
+  {
+    id: "internal-automations",
+    title: "Internal Business & Workflow Automations",
+    subtitle: "DingTalk Forms | Excel VBA | Workflow Automation",
+    techStack: ["DingTalk Forms", "Excel VBA", "Workflow Automation"],
+    description: "Built internal approval forms and spreadsheet tools to cut down manual entry across approvals, invoicing, and inventory.",
+    highlights: [
+      "Set up DingTalk approval forms for travel, leave, and department expenses.",
+      "Built Excel VBA macros to track inventory, calculate fees, and speed up monthly reports."
+    ],
+    tag: "Internal Tool"
+  },
+  {
+    id: "rick-and-morty-api-explorer",
+    title: "Rick and Morty REST API Explorer",
+    subtitle: "React 19 | Vite 8 | React Router 7 | REST API | CSS",
+    techStack: ["React 19", "Vite 8", "React Router 7", "REST API", "CSS"],
+    description: "A personal React 19 project connecting to a REST API for live search, filtering, and saved bookmarks.",
+    highlights: [
+      "Added saved bookmarks that sync across browser sessions.",
+      "Added multi-page routing with React Router 7, including dynamic detail pages and clean error handling for API calls.",
+      "Built a fast, mobile-friendly layout with CSS Grid, Flexbox, loading states, and lightweight SVG icons."
+    ],
+    tag: "REST API Web App",
+    githubUrl: "https://github.com/PatrickJCG/rick-and-morty-explorer.git"
+  }
+];
+
+export const hybridSkillCategories: SkillCategory[] = [
+  {
+    category: "DESIGN & 3D",
+    skills: [
+      { name: "Photoshop" },
+      { name: "Illustrator" },
+      { name: "InDesign" },
+      { name: "Fresco" },
+      { name: "Blender 3D" },
+      { name: "Print & Pre-Press" },
+      { name: "Canva" },
+      { name: "CapCut" }
+    ]
+  },
+  {
+    category: "WEB & DIGITAL",
+    skills: [
+      { name: "HTML5 / CSS3" },
+      { name: "JavaScript" },
+      { name: "React" },
+      { name: "Tailwind CSS" },
+      { name: "Figma" },
+      { name: "Adobe XD" },
+      { name: "Vercel" },
+      { name: "Git / GitHub" }
+    ]
+  },
+  {
+    category: "MARKETING & WORKFLOW",
+    skills: [
+      { name: "MS PowerPoint" },
+      { name: "Excel VBA" },
+      { name: "Trello" },
+      { name: "DingTalk Forms" },
+      { name: "Adobe Firefly" },
+      { name: "ChatGPT / Gemini" },
+      { name: "Photo Retouching" },
+      { name: "CMYK & RGB Prep" }
+    ]
+  }
+];
+
 const makeBrochurePages = (slug: string, count: number): string[] =>
   Array.from({ length: count }, (_, i) => `/brochures/${slug}/p${String(i + 1).padStart(2, '0')}.jpg`);
 
@@ -391,7 +535,7 @@ export const projects: Project[] = [
       { id: 'heavy-dinker', title: 'Warning: Heavy Dinker', subtitle: 'Bold two-tone action silhouette sign', artworkUrl: heavyDinkerImg, defaultColor: 'black' },
       { id: 'not-arguing', title: 'Not Arguing, Just Explaining!!', subtitle: 'Expressive comic visor portrait', artworkUrl: notArguingImg, defaultColor: 'black' },
       { id: 'grandpa', title: 'Just a Grandpa Who Loves Pickleball', subtitle: 'Heroic sunburst character tee', artworkUrl: grandpaPickleballImg, defaultColor: 'black' },
-      { id: 'stickman', title: 'Pickleball Stickman Heart', subtitle: 'Minimalist hand-drawn progression art', artworkUrl: pickleballStickmanImg, defaultColor: 'black' },
+      { id: 'stickman', title: 'Pickleball Stickman Heart', subtitle: 'Simple hand-drawn progression art', artworkUrl: pickleballStickmanImg, defaultColor: 'black' },
       { id: 'may-the-paddle', title: 'May The Paddle Be With You', subtitle: 'Galaxy lightsaber-paddle showdown', artworkUrl: mayThePaddleImg, defaultColor: 'black' },
       { id: 'chasing-dreams', title: 'Chasing My Dreams', subtitle: 'Kinetic lime & cyan motion rings', artworkUrl: chasingMyDreamsImg, defaultColor: 'black' },
       { id: 'mind-of-its-own', title: 'A Mind of Its Own', subtitle: 'Whimsical wandering-ball cartoon', artworkUrl: mindOfItsOwnImg, defaultColor: 'black' },
@@ -1381,7 +1525,7 @@ export const projects: Project[] = [
     ],
     imageUrl: '/prints/card-sbl/p01.jpg',
     flipbookPages: makePrintPages('card-sbl', 2),
-    pageAspectRatio: 1.72,
+    pageAspectRatio: 1.75,
     flipBackImageUrl: '/prints/card-sbl/p02.jpg',
     tags: ['Calling Card', 'Double-Sided', 'QR vCard', 'Print Ready'],
   },

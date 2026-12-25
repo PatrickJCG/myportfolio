@@ -1,18 +1,25 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Header } from '../components/Header';
 import { Hero } from '../components/Hero';
-import { CodingProjects } from '../components/CodingProjects';
-import { Portfolio } from '../components/Portfolio';
 import { Experience } from '../components/Experience';
 import { About } from '../components/About';
 import { Contact } from '../components/Contact';
 import { ScrollToTop } from '../components/ScrollToTop';
 import { BotanicalAtmosphere } from '../components/BotanicalAtmosphere';
 import { ScrollProgressBar } from '../components/motion/MotionPrimitives';
-import { ProjectModal } from '../components/ProjectModal';
 import { RouteContext, ViewMode } from '../context/RouteContext';
 import { portfolioConfigs } from '../config/portfolioConfig';
 import { Project } from '../types';
+
+const Portfolio = lazy(() =>
+  import('../components/Portfolio').then((m) => ({ default: m.Portfolio }))
+);
+const CodingProjects = lazy(() =>
+  import('../components/CodingProjects').then((m) => ({ default: m.CodingProjects }))
+);
+const ProjectModal = lazy(() =>
+  import('../components/ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
 
 interface PortfolioPageProps {
   mode: ViewMode;
@@ -35,8 +42,24 @@ export function PortfolioPage({ mode }: PortfolioPageProps) {
           <Header />
           <main>
             <Hero onSelectProject={setHeroSelectedProject} />
-            {config.showPortfolioSection && <Portfolio />}
-            {config.showCodingSection && <CodingProjects />}
+            {config.showPortfolioSection && (
+              <Suspense
+                fallback={
+                  <section id="work" className="min-h-[60vh] border-t border-[#222B27]" />
+                }
+              >
+                <Portfolio />
+              </Suspense>
+            )}
+            {config.showCodingSection && (
+              <Suspense
+                fallback={
+                  <section id="coding" className="min-h-[40vh] border-t border-[#222B27]" />
+                }
+              >
+                <CodingProjects />
+              </Suspense>
+            )}
             <Experience />
             <About />
           </main>
@@ -44,10 +67,14 @@ export function PortfolioPage({ mode }: PortfolioPageProps) {
           <ScrollToTop />
         </div>
 
-        <ProjectModal
-          project={heroSelectedProject}
-          onClose={() => setHeroSelectedProject(null)}
-        />
+        {heroSelectedProject && (
+          <Suspense fallback={null}>
+            <ProjectModal
+              project={heroSelectedProject}
+              onClose={() => setHeroSelectedProject(null)}
+            />
+          </Suspense>
+        )}
       </div>
     </RouteContext.Provider>
   );

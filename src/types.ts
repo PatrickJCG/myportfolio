@@ -69,16 +69,25 @@ export interface CodingProject {
   githubUrl?: string;
 }
 
+export interface ExperienceRoleItem {
+  title: string;
+  description: string;
+}
+
 export interface WorkExperience {
   company: string;
   role: string;
+  roleByMode?: {
+    hybrid: string;
+    dev: string;
+    design: string;
+  };
   period: string;
   location?: string;
   itResponsibilities: string[];
-  designResponsibilities: {
-    title: string;
-    description: string;
-  }[];
+  designResponsibilities: ExperienceRoleItem[];
+  devFocusItems?: ExperienceRoleItem[];
+  designFocusItems?: ExperienceRoleItem[];
   generalResponsibilities: string[];
 }
 

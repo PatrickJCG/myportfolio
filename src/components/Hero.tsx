@@ -18,7 +18,7 @@ interface HeroProps {
   onSelectProject?: (project: Project) => void;
 }
 
-function PreviewMedia({ project }: { project: Project }) {
+function PreviewMedia({ project, priority = false }: { project: Project; priority?: boolean }) {
   if (project.viewerType === 'apparel-3d' && project.apparelDesigns?.[0]) {
     const first = project.apparelDesigns[0];
     return (
@@ -38,6 +38,9 @@ function PreviewMedia({ project }: { project: Project }) {
     <img
       src={project.imageUrl}
       alt={project.title}
+      loading={priority ? undefined : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
+      decoding="async"
       className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
         project.categoryKey === 'brochures' ? 'object-contain bg-[#090B0A] p-2' : 'object-cover'
       }`}
@@ -201,6 +204,8 @@ export function Hero({ onSelectProject }: HeroProps) {
                       <img
                         src={devVisualBuilds[1].imageUrl}
                         alt={devVisualBuilds[1].title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover opacity-80"
                       />
                     </motion.a>
@@ -217,6 +222,8 @@ export function Hero({ onSelectProject }: HeroProps) {
                         <img
                           src={devVisualBuilds[0].imageUrl}
                           alt={devVisualBuilds[0].title}
+                          fetchPriority="high"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                         <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 font-mono text-[10px] text-[#F2F5F3]">
@@ -299,7 +306,7 @@ export function Hero({ onSelectProject }: HeroProps) {
                       className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 sm:left-8 sm:top-[22%] sm:translate-x-0 sm:translate-y-0 w-[86%] sm:w-[78%] rounded-none overflow-hidden bg-[#0F1311] border border-[#3A4842] hover:border-[#F2F5F3] group text-left cursor-pointer will-change-transform transition-colors"
                     >
                       <div className="aspect-[16/10] w-full overflow-hidden bg-[#090B0A] relative border-b border-[#222B27]">
-                        <PreviewMedia project={lead} />
+                        <PreviewMedia project={lead} priority />
                         <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 font-mono text-[10px] text-[#F2F5F3]">
                           <Layers className="w-3 h-3" />
                           {lead.viewerBadge}

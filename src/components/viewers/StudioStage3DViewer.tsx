@@ -26,10 +26,10 @@ export function StudioStage3DViewer({ project }: StudioStage3DViewerProps) {
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [zoomed, setZoomed] = useState(false);
-  const [panOrigin, setPanOrigin] = useState({ x: 50, y: 50 });
   const shouldReduceMotion = useReducedMotion();
 
   const stageRef = useRef<HTMLDivElement>(null);
+  const zoomTargetRef = useRef<HTMLImageElement>(null);
   const rawTiltX = useMotionValue(2);
   const rawTiltY = useMotionValue(-3);
   const lightX = useMotionValue(50);
@@ -42,7 +42,14 @@ export function StudioStage3DViewer({ project }: StudioStage3DViewerProps) {
   useEffect(() => {
     setActiveIdx(0);
     setZoomed(false);
+    if (zoomTargetRef.current) zoomTargetRef.current.style.transformOrigin = '50% 50%';
   }, [project.id]);
+
+  useEffect(() => {
+    if (!zoomed && zoomTargetRef.current) {
+      zoomTargetRef.current.style.transformOrigin = '50% 50%';
+    }
+  }, [zoomed]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = stageRef.current?.getBoundingClientRect();
@@ -54,7 +61,9 @@ export function StudioStage3DViewer({ project }: StudioStage3DViewerProps) {
     lightY.set(py * 100);
 
     if (zoomed) {
-      setPanOrigin({ x: px * 100, y: py * 100 });
+      if (zoomTargetRef.current) {
+        zoomTargetRef.current.style.transformOrigin = `${px * 100}% ${py * 100}%`;
+      }
       return;
     }
 
@@ -130,18 +139,15 @@ export function StudioStage3DViewer({ project }: StudioStage3DViewerProps) {
           >
             <AnimatePresence mode="wait">
               <motion.img
+                ref={zoomTargetRef}
                 key={activeItem.imageUrl}
                 src={activeItem.imageUrl}
                 alt={`${project.title} — ${activeItem.label}`}
+                decoding="async"
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: zoomed ? 1.85 : 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25 }}
-                style={
-                  zoomed
-                    ? { transformOrigin: `${panOrigin.x}% ${panOrigin.y}%` }
-                    : undefined
-                }
                 className="max-h-[360px] sm:max-h-[395px] w-auto object-contain mx-auto will-change-transform"
               />
             </AnimatePresence>

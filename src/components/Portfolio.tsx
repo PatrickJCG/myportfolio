@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { lazy, Suspense, useMemo, useState } from 'react';
 import {
   Shirt,
   Palette,
@@ -8,8 +8,6 @@ import {
   Megaphone,
   Globe,
 } from 'lucide-react';
-import { ProjectCard } from './ProjectCard';
-import { ProjectModal } from './ProjectModal';
 import { TShirtScrollShowcase } from './TShirtScrollShowcase';
 import { BrochureFlipbookShowcase } from './BrochureFlipbookShowcase';
 import { LogoScrollShowcase } from './LogoScrollShowcase';
@@ -18,6 +16,13 @@ import { Project, ProjectCategoryKey } from '../types';
 import { useViewMode } from '../context/RouteContext';
 import { getFilteredProjects } from '../config/portfolioConfig';
 import { SHOWCASE_CATEGORIES } from '../data';
+
+const ProjectCard = lazy(() =>
+  import('./ProjectCard').then((m) => ({ default: m.ProjectCard }))
+);
+const ProjectModal = lazy(() =>
+  import('./ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
 
 const CATEGORY_ICONS: Record<Exclude<ProjectCategoryKey, 'all'>, React.ElementType> = {
   apparel: Shirt,
@@ -128,7 +133,6 @@ export function Portfolio() {
       {/* Separated Category Sections */}
       <div className="divide-y divide-[#222B27]">
         {activeCategories.map((cat) => {
-          const Icon = CATEGORY_ICONS[cat.key];
           const items = projectsByCategory[cat.key];
           const isApparel = cat.key === 'apparel';
           const isBrandShowcase = cat.key === 'brand-identity';
@@ -189,27 +193,33 @@ export function Portfolio() {
                   onSelectPrint={(p) => openProject(p)}
                 />
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {items.map((project, idx) => (
-                    <ProjectCard
-                      key={project.id}
-                      project={project}
-                      index={idx}
-                      onSelect={(p) => openProject(p)}
-                    />
-                  ))}
-                </div>
+                <Suspense fallback={null}>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {items.map((project, idx) => (
+                      <ProjectCard
+                        key={project.id}
+                        project={project}
+                        index={idx}
+                        onSelect={(p) => openProject(p)}
+                      />
+                    ))}
+                  </div>
+                </Suspense>
               )}
             </div>
           );
         })}
       </div>
 
-      <ProjectModal
-        project={selectedProject}
-        initialDesignId={selectedDesignId}
-        onClose={closeModal}
-      />
+      {selectedProject && (
+        <Suspense fallback={null}>
+          <ProjectModal
+            project={selectedProject}
+            initialDesignId={selectedDesignId}
+            onClose={closeModal}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

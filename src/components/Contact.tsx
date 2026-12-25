@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone, Copy, Check, ArrowUpRight } from 'lucide-react';
 import { personalInfo } from '../data';
 import { useViewMode } from '../context/RouteContext';
@@ -89,7 +88,7 @@ export function Contact() {
             </div>
           </div>
 
-          <div className="flex flex-col items-start lg:items-end gap-5 w-full lg:w-auto shrink-0">
+          <div className="flex flex-col items-start lg:items-end w-full lg:w-auto shrink-0">
             <a
               href={`mailto:${primaryEmail}`}
               className="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-none bg-[#F2F5F3] hover:bg-white text-[#090B0A] font-mono text-xs uppercase tracking-wider font-medium transition-colors"
@@ -98,20 +97,6 @@ export function Contact() {
               Send an Email
               <ArrowUpRight className="w-4 h-4" />
             </a>
-
-            <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-wider text-[#5E6B65]">
-              <Link to="/" className="hover:text-[#F2F5F3] transition-colors">
-                Hybrid
-              </Link>
-              <span>/</span>
-              <Link to="/dev" className="hover:text-[#F2F5F3] transition-colors">
-                Dev
-              </Link>
-              <span>/</span>
-              <Link to="/design" className="hover:text-[#F2F5F3] transition-colors">
-                Design
-              </Link>
-            </div>
           </div>
         </div>
 
