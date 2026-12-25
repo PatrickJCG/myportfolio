@@ -2,9 +2,16 @@
 
 @theme {
   /* Strictly 3 font families across the entire portfolio */
-  --font-display: "Silkscreen", monospace;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Aleo", Georgia, serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  .font-display {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
 }
 
 :root {
